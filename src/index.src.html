@@ -109,7 +109,7 @@ html[lang=en] .es,html[lang=es] .en{display:none}
 
 .how{padding-block:52px} .how .wrap{display:grid;gap:26px} .how ol{counter-reset:n;display:grid}
 .how li{counter-increment:n;position:relative;padding:0 0 20px 36px} .how li::before{content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border:1px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:.75rem;font-weight:600;line-height:20px;text-align:center;z-index:1}
-.how li:not(:last-child)::after{content:"";position:absolute;left:11px;top:22px;bottom:0;width:1px;background:var(--ink)} .how li:last-child{padding-bottom:0} .how li p{font-size:.9375rem;color:var(--muted)}
+.how li:not(:last-child)::after{content:"";position:absolute;left:11px;top:22px;bottom:0;width:1px;background:var(--ink)} .how li:last-child{padding-bottom:0} .how li p{font-size:.9375rem;color:var(--muted)} .how .st{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-bottom:14px} .how svg.st{background:var(--sky);padding:16px}
 
 .ask{background:var(--mist);border-top:1px solid var(--line);padding-block:48px} .ask .wrap{display:grid;gap:40px}
 .side{display:grid;gap:28px;align-content:start} .side h2{font-size:var(--t2)} .side>div{display:grid;gap:10px} blockquote{border-top:1px solid var(--line);padding-top:12px} blockquote footer{font-size:var(--t-1);color:var(--muted);margin-top:4px}
@@ -142,7 +142,7 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
   .uses{padding-block:56px 0} .uses .head{grid-template-columns:1fr 1fr;align-items:end;gap:56px;padding-bottom:28px}
   .panels{display:flex;height:440px} .panel{flex:1 1 0;min-height:0;padding:26px 24px;transition:flex-grow .3s ease-out} .panel>div{width:min(100%,300px)} .panel p:first-of-type{min-height:4.35em} .panel:hover,.panel:focus-visible{flex-grow:1.45} .panel:focus-visible{outline-offset:-4px;outline-color:#fff}
   .panel:first-child{padding-left:max(28px,calc((100vw - 1320px)/2 + 28px));flex-grow:1.25} .panel:first-child:hover{flex-grow:1.6}
-  .how{padding-block:64px} .how ol{grid-template-columns:repeat(4,1fr);margin-top:6px} .how li{padding:38px 28px 0 0} .how li:not(:last-child)::after{left:22px;right:0;top:11px;bottom:auto;width:auto;height:1px}
+  .how{padding-block:64px} .how ol{grid-template-columns:repeat(4,1fr);margin-top:6px} .how li{padding:42px 28px 0 0} .how li:not(:last-child)::after{left:22px;right:0;top:11px;bottom:auto;width:auto;height:1px}
   .ask{padding-block:64px} .ask .wrap{grid-template-columns:320px minmax(0,1fr);gap:56px} .faq h2{font-size:var(--t3)}
   .final{padding-block:64px 28px} .home{display:block;align-self:end;margin-bottom:-49px} .final-copy{grid-template-rows:auto auto auto 1fr} .final .wrap{grid-template-columns:1fr 440px;gap:48px 72px} .site{grid-column:1/-1;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
 }
@@ -237,10 +237,10 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
 <section class="how" id="process"><div class="wrap">
   <h2>{From walk-through to finished house|De la visita a la casa terminada}</h2>
   <ol>
-    <li><h3>{Walk-through|Visita}</h3><p>{We look at the property, your priorities and how it will be used.|Revisamos la propiedad, tus prioridades y el uso que tendrá.}</p></li>
-    <li><h3>{Scope|Alcance}</h3><p>{We define the work, the key decisions and the sequence before anything is built.|Definimos el trabajo, las decisiones clave y la secuencia antes de construir.}</p></li>
-    <li><h3>{Build|Obra}</h3><p>{The renovation moves forward on that plan, from carpentry to paint.|La renovación avanza según ese plan, de la carpintería a la pintura.}</p></li>
-    <li><h3>{Finish|Entrega}</h3><p>{We review the work with you and get the property ready for what comes next.|Revisamos el trabajo contigo y dejamos la propiedad lista para lo que sigue.}</p></li>
+    <li><img class="st" loading="lazy" src="{{step-visit}}" width="640" height="480" alt="House exterior before the work"><h3>{Walk-through|Visita}</h3><p>{We look at the property, your priorities and how it will be used.|Revisamos la propiedad, tus prioridades y el uso que tendrá.}</p></li>
+    <li><svg class="st" viewBox="280 -10 520 440" aria-hidden="true">%AFTER%</svg><h3>{Scope|Alcance}</h3><p>{We define the work, the key decisions and the sequence before anything is built.|Definimos el trabajo, las decisiones clave y la secuencia antes de construir.}</p></li>
+    <li><img class="st" loading="lazy" src="{{step-build}}" width="640" height="480" alt="Walls opened to the framing during the work"><h3>{Build|Obra}</h3><p>{The renovation moves forward on that plan, from carpentry to paint.|La renovación avanza según ese plan, de la carpintería a la pintura.}</p></li>
+    <li><img class="st" loading="lazy" src="{{step-finish}}" width="640" height="480" alt="Finished staircase and wood floor"><h3>{Finish|Entrega}</h3><p>{We review the work with you and get the property ready for what comes next.|Revisamos el trabajo contigo y dejamos la propiedad lista para lo que sigue.}</p></li>
   </ol>
 </div></section>
 
