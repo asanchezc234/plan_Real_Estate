@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "staircase", "cover": "stairs-done", "pick": "work=3",
+    "title": "{The staircase|La escalera}", "state": "{From bare steps to a striped runner|De los escalones sin terminar al tapete de rayas}",
+    "text": "{Dark steps and railing, white balusters and a striped runner up the middle. The wood floor meets it at the bottom.|Escalones y baranda oscuros, barrotes blancos y un tapete de rayas en el centro. Abajo la recibe el piso de madera.}",
+    "photos": [
+      ["stairs-half", "{Painted at the sides, bare where the runner goes|Pintada a los lados, sin pintar donde va el tapete}"],
+      ["stairs-entry", "{Seen from the next room, through the arch|Vista desde el otro espacio, a través del arco}"],
+      ["stairs-done", "{Finished, with the runner in place|Terminada, con el tapete puesto}"]
+    ],
+    "compare": ["stairs-same-half", "stairs-same-done", "{The same spot, before and after the runner.|El mismo punto, antes y después del tapete.}"]
+  },
+  {
+    "slug": "bathroom", "cover": "bath-done", "pick": "work=1",
+    "title": "{The bathroom under the skylight|El baño bajo la claraboya}", "state": "{From a lamp on the floor to a finished room|De la lámpara en el piso al baño terminado}",
+    "text": "{A freestanding tub by the window, a wood vanity with two mirrors, brass-colored fixtures and a globe lamp.|Una tina exenta junto a la ventana, mueble de madera con dos espejos, grifería dorada y lámpara de globo.}",
+    "photos": [
+      ["bath-lamp", "{Tub and vanity in, the lamp still on the floor|Tina y mueble puestos, la lámpara todavía en el piso}"],
+      ["bath-done", "{Lamp hung and floor clear|Lámpara colgada y piso despejado}"]
+    ]
+  },
+  {
+    "slug": "kitchen", "cover": "kitchen-done", "pick": "work=0",
+    "title": "{The white kitchen|La cocina blanca}", "state": "{From open boxes to a clear island|De las cajas abiertas a la isla despejada}",
+    "text": "{White cabinets along two walls, an island with its own sink and a dark wood floor underneath.|Gabinetes blancos en dos paredes, una isla con su propio lavaplatos y piso de madera oscura.}",
+    "photos": [
+      ["kitchen-boxes", "{Cabinets up, parts and boxes on the island|Gabinetes puestos, piezas y cajas sobre la isla}"],
+      ["kitchen-wide", "{The whole room, cleared|Todo el espacio, despejado}"],
+      ["kitchen-done", "{Island, range and refrigerator|Isla, estufa y nevera}"]
+    ]
+  },
+  {
+    "slug": "exterior", "cover": "front", "pick": "work=3",
+    "title": "{The dark house|La casa oscura}", "state": "{Siding, stone and trim, seen from four sides|Revestimiento, piedra y molduras, desde cuatro lados}",
+    "text": "{Dark siding over a base of stacked stone, with planting beds along the front.|Revestimiento oscuro sobre una base de piedra apilada, con jardineras al frente.}",
+    "photos": [
+      ["front", "{The gables against the sky|Los techos contra el cielo}"],
+      ["stone", "{Bay window over the stone base|El ventanal sobre la base de piedra}"],
+      ["front-trees", "{The front, from the trees|El frente, desde los árboles}"],
+      ["garage-dark", "{The garage side|El lado del garaje}"]
+    ]
+  },
+  {
+    "slug": "by-the-room", "cover": "bedroom", "pick": "plan=2",
+    "title": "{A house rented by the room|Una casa rentada por cuarto}", "state": "{7 rooms, 12 beds, 2.5 baths|7 cuartos, 12 camas, 2.5 baños}",
+    "text": "{A traditional home turned into a co-living property with single and double rooms, ready for PadSplit or sober living.|Una casa tradicional convertida en propiedad de co-living con cuartos sencillos y dobles, lista para PadSplit o sober living.}",
+    "photos": [
+      ["bedroom", "{A double room|Un cuarto doble}"],
+      ["common", "{Living room and kitchen in one shared space|Sala y cocina en un solo espacio compartido}"],
+      ["tile", "{Bathroom with a patterned tile floor|Baño con piso de baldosa con dibujo}"]
+    ],
+    "video": "https://www.instagram.com/reel/DXcDDpGoJ8D/"
+  }
+]

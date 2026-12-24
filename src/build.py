@@ -13,6 +13,7 @@ here = pathlib.Path(__file__).parent
 out = here.parent
 read = lambda n: (here / n).read_text(encoding="utf-8")
 facts = json.loads(read("facts.json"))
+projects = json.loads(read("projects.json"))
 used = set()
 
 
@@ -34,7 +35,7 @@ FILM = [
     ("garage-before", .8, 60, "{Garage side, before the paint|Garaje, antes de la pintura}", "{Beige garage doors and siding|Puertas de garaje y revestimiento beige}"),
     ("bath-open", .95, 70, "{Bathroom, floor open to the joists|Baño, con las vigas del piso a la vista}", "{Bare wall studs, open floor and pipes under a skylight|Estructura de paredes, piso abierto y tuberías bajo una claraboya}"),
     ("kitchen-boxes", .72, 60, "{Kitchen, faucet and boxes just in|Cocina, llegan la grifería y las cajas}", "{White cabinets and an island covered with boxes and tools|Gabinetes blancos y una isla llena de cajas y herramientas}"),
-    ("stairs-half", .8, 50, "{Stairs, half painted|Escalera, a medio pintar}", "{Staircase with bare wood down the middle of dark painted steps|Escalera con madera sin pintar en el centro de los escalones oscuros}"),
+    ("stairs-half", .8, 50, "{Stairs, waiting for the runner|Escalera, a la espera del tapete}", "{Dark painted steps, bare down the middle where the runner goes|Escalones oscuros, sin pintar en el centro donde va el tapete}"),
     ("bath-done", .8, 50, "{Bathroom, lamp hung|Baño, con la lámpara puesta}", "{Freestanding tub, wood vanity and globe lamp under a skylight|Tina exenta, mueble de madera y lámpara de globo bajo una claraboya}"),
     ("kitchen-done", .72, 60, "{Kitchen, finished|Cocina, terminada}", "{White kitchen with an island and a wood floor|Cocina blanca con isla y piso de madera}"),
     ("front", 1.05, 50, "{Front, dark siding on|Fachada, con el revestimiento oscuro}", "{Two-story house with dark siding under a blue sky|Casa de dos pisos con revestimiento oscuro y cielo azul}"),
@@ -59,7 +60,7 @@ OPTIONS = {
     "PLAN": ("plan", "radio", ["{Sell it|Venderla}", "{Host guests|Recibir huéspedes}", "{Rent it by the room|Rentar por cuarto}", "{Live in it|Vivir en ella}"]),
     "WORK": ("work", "checkbox", ["{Kitchen|Cocina}", "{Bathrooms|Baños}", "{Floors|Pisos}", "{Paint|Pintura}", "{Carpentry|Carpintería}", "{Layout|Distribución}"]),
 }
-NAV = [("services", "{Services|Servicios}"), ("projects", "{Projects|Proyectos}"), ("process", "{Process|Proceso}"), ("finishes", "{Finishes|Acabados}"), ("questions", "{Questions|Preguntas}"), ("contact", "{Your message|Tu mensaje}")]
+NAV = [("services", "{Services|Servicios}"), ("diary", "{Projects|Proyectos}"), ("process", "{Process|Proceso}"), ("finishes", "{Finishes|Acabados}"), ("questions", "{Questions|Preguntas}"), ("contact", "{Your message|Tu mensaje}")]
 
 
 def size(name):
@@ -80,6 +81,28 @@ def blocks():
     return b
 
 
+def cards(folder, skip=None):
+    """Links to the project pages. folder leads from the current page to them."""
+    return "".join(f'<li><a class="card" href="{folder}{p["slug"]}.html"><span class="ticks" aria-hidden="true">{"<i></i>" * len(p["photos"])}</span><img loading="lazy" src="{{{{{p["cover"]}}}}}" {size(p["cover"])} alt=""><span class="card-text"><strong>{p["title"]}</strong>{p["state"]}</span></a></li>'
+                   for p in projects if p["slug"] != skip)
+
+
+def project_blocks(p):
+    b = {"P_TITLE": p["title"], "P_STATE": p["state"], "P_TEXT": p["text"], "P_PICK": p["pick"], "P_TICKS": "<i></i>" * len(p["photos"])}
+    b["P_VIDEO"] = f'<a class="tap" href="{p["video"]}">{{Watch the video on Instagram|Ver el video en Instagram}}</a>' if p.get("video") else ""
+    b["P_SLIDES"] = "".join(f'<figure><img src="{{{{{k}}}}}" {size(k)} alt=""{"" if i == 0 else " loading=" + chr(34) + "lazy" + chr(34)}><figcaption>{c}</figcaption></figure>' for i, (k, c) in enumerate(p["photos"]))
+    b["P_COMPARE"] = ""
+    if p.get("compare"):
+        old, new, text = p["compare"]
+        b["P_COMPARE"] = f'''<section class="compare"><div class="wrap">
+  <div><h2>{text}</h2><p>{{Drag to compare.|Arrastra para comparar.}}</p></div>
+  <div class="stage pair" id="stage"><img src="{{{{{old}}}}}" {size(old)} alt="{{Before: steps with a bare strip down the middle|Antes: escalones con una franja sin pintar en el centro}}"><img class="a" src="{{{{{new}}}}}" {size(new)} alt="{{After: the same steps with a striped runner|Después: los mismos escalones con el tapete de rayas}}">
+    <input type="range" id="cut" min="2" max="98" value="50" aria-label="{{Compare before and after|Comparar antes y después}}"><div class="knife"></div><span class="tag">{{Before|Antes}}</span><span class="tag end">{{After|Después}}</span></div>
+</div></section>'''
+    b["P_OTHERS"] = cards("", p["slug"])
+    return b
+
+
 def schema():
     d = {"@context": "https://schema.org", "@type": "GeneralContractor", "@id": SITE + "#business", "name": "IQ Home Renovations", "legalName": "IQ Home Renovations Group LLC",
          "url": SITE, "logo": SITE + "assets/icon-512.png", "image": SITE + "og.jpg", "telephone": "+1-678-373-7491", "email": "iq.home.r@gmail.com",
@@ -88,7 +111,13 @@ def schema():
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
 
 
-def page(source, path, other, lang, title, description, base, index=True, home=None):
+def crumbs(lang, title, url):
+    items = [("IQ Home Renovations", SITE + ("" if lang == "en" else "es/")), (title.split(" | ")[0], url)]
+    d = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n, "name": t, "item": u} for n, (t, u) in enumerate(items, 1)]}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
+
+
+def page(source, path, other, lang, title, description, base, index=True, home=None, project=None):
     """Writes one page. path and other are addresses from the site root; base leads from the page to that root."""
     i = 0 if lang == "en" else 1
     local = "" if lang == "en" else "es/"
@@ -103,7 +132,8 @@ def page(source, path, other, lang, title, description, base, index=True, home=N
             s = s.replace(f"%{k}%", html.escape(v[lang] if isinstance(v, dict) else v))
     root = "" if front else home
     s = s.replace("%NAV%", "".join(f'<li><a class="tap" href="{root}#{k}">{l}</a></li>' for k, l in NAV))
-    for k, v in blocks().items():
+    more = project_blocks(project) if project else {"DIARY": cards("projects/")}
+    for k, v in (more | blocks()).items():
         s = s.replace(f"%{k}%", v)
     s = re.sub(r"%size:([\w-]+)%", lambda m: size(m[1]), s)
     # texts may hold links, so the two halves are split at the bar
@@ -124,7 +154,7 @@ def page(source, path, other, lang, title, description, base, index=True, home=N
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">''' if index else '<meta name="robots" content="noindex">'
-    for k, v in {"LANG": lang, "TITLE": title, "DESCRIPTION": description, "ROBOTS": robots, "CSS": read("style.css"), "SCHEMA": schema() if front else "",
+    for k, v in {"LANG": lang, "TITLE": title, "DESCRIPTION": description, "ROBOTS": robots, "CSS": read("style.css"), "SCHEMA": schema() if front else crumbs(lang, title, url) if project else "",
                  "OTHER": base + other or "./", "HOME": home, "PRIVACY": local + "privacy.html", "BASE": base}.items():
         s = s.replace(f"%{k}%", v)
     if not front:
@@ -136,18 +166,26 @@ def page(source, path, other, lang, title, description, base, index=True, home=N
     left = re.findall(r"%[A-Za-z]+%|\{[^{}\n]*\|[^{}\n]*\}", s.split("</style>")[1])
     assert not left, left
     target = out / (path + "index.html" if path.endswith("/") or not path else path)
-    target.parent.mkdir(exist_ok=True)
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(s, encoding="utf-8")
     print(f"{target.relative_to(out)}  {len(s.encode()) // 1024} KB")
 
 
 assets = out / "assets"
 shutil.rmtree(assets, ignore_errors=True)
+for old in ("projects", "es/projects"):
+    shutil.rmtree(out / old, ignore_errors=True)
 assets.mkdir()
 page("index.html", "", "es/", "en", "Home Renovations in Atlanta, GA | IQ Home Renovations", "Home renovations in Atlanta, GA for property flips, Airbnb rentals and PadSplit co-living conversions. Call IQ Home Renovations at (678) 373-7491.", "")
 page("index.html", "es/", "", "es", "Renovación de casas en Atlanta, GA | IQ Home Renovations", "Renovación de casas en Atlanta, GA para reventa, Airbnb y conversiones a PadSplit y co-living. Llama a IQ Home Renovations al (678) 373-7491.", "../")
 page("privacy.html", "privacy.html", "es/privacy.html", "en", "Privacy | IQ Home Renovations", "This website has no cookies, ads or visitor tracking. What happens to what you write here and who to ask.", "")
 page("privacy.html", "es/privacy.html", "privacy.html", "es", "Privacidad | IQ Home Renovations", "Este sitio no usa cookies, anuncios ni rastreo. Qué pasa con lo que escribes aquí y a quién preguntar.", "../")
+for p in projects:
+    part = lambda s, i: s.strip("{}").split("|")[i]
+    path = f"projects/{p['slug']}.html"
+    for i, lang in enumerate(("en", "es")):
+        here_, there = (path, "es/" + path) if lang == "en" else ("es/" + path, path)
+        page("project.html", here_, there, lang, f"{part(p['title'], i)} | IQ Home Renovations", f"{part(p['state'], i)}. {part(p['text'], i)}", "../" * here_.count("/"), project=p)
 # GitHub shows this page for any missing address, at any depth, so its links start at the root of the host
 root = "/" + SITE.split("/", 3)[3]
 page("404.html", "404.html", "es/", "en", "Page not found | IQ Home Renovations", "This page does not exist.", root, index=False)
@@ -164,7 +202,7 @@ for n in (180, 192, 512):
     icon.save(assets / f"icon-{n}.png", optimize=True)
 (out / "site.webmanifest").write_text(json.dumps({"name": "IQ Home Renovations", "short_name": "IQ Home", "start_url": "./", "display": "browser", "background_color": "#fcfdfd", "theme_color": "#141b47",
     "icons": [{"src": f"assets/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png"} for n in (192, 512)]}, indent=1), encoding="utf-8")
-pages = ["", "es/", "privacy.html", "es/privacy.html"]
+pages = ["", "es/", "privacy.html", "es/privacy.html"] + [f"{l}projects/{p['slug']}.html" for p in projects for l in ("", "es/")]
 (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{p}</loc></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 (out / ".nojekyll").touch()

@@ -7,6 +7,7 @@ const T = {
     add: 'Add it to my message', added: 'In your message',
     prop: ['a house', 'a townhouse', 'a condo', 'a property'], plan: ['sell it', 'host guests in it', 'rent it by the room', 'live in it'],
     work: ['the kitchen', 'the bathrooms', 'the floors', 'the paint', 'the carpentry', 'the layout'], and: ' and ',
+    link: 'Link copied. Paste it wherever you like.', noLink: 'Copying did not work here. Copy the address from the top of the browser.',
     have: 'I have ', want: ' and I want to ', look: ' Please look at ', like: ' I like the ', list: 'the ',
   },
   es: {
@@ -16,6 +17,7 @@ const T = {
     add: 'Agregar a mi mensaje', added: 'Ya está en tu mensaje',
     prop: ['una casa', 'un townhouse', 'un apartamento', 'una propiedad'], plan: ['venderla', 'recibir huéspedes', 'rentarla por cuarto', 'vivir en ella'],
     work: ['la cocina', 'los baños', 'los pisos', 'la pintura', 'la carpintería', 'la distribución'], and: ' y ',
+    link: 'Enlace copiado. Pégalo donde quieras.', noLink: 'Aquí no se pudo copiar. Copia la dirección que aparece arriba en el navegador.',
     have: 'Tengo ', want: ' y quiero ', look: ' Revisen ', like: ' Me gusta: ', list: '',
   },
 }[document.documentElement.lang];
@@ -26,7 +28,33 @@ menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = fal
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
 addEventListener('pointerdown', e => { if (!menu.contains(e.target)) menu.open = false; });
 
+document.documentElement.classList.add('js');
+const stage = $('#stage'), cut = $('#cut');
+if (stage) {
+  const setCut = () => stage.style.setProperty('--p', cut.value + '%');
+  cut.addEventListener('input', setCut); setCut();
+}
+if ($('#story')) project();
 if ($('#form')) home();
+
+function project() {
+  const slides = $('.slides'), ticks = $$('#story .ticks i'), turn = $$('.turn button');
+  let at = 0;
+  const mark = () => {
+    at = Math.round(slides.scrollLeft / slides.clientWidth);
+    ticks.forEach((t, i) => t.classList.toggle('on', i <= at));
+    turn[0].disabled = at === 0; turn[1].disabled = at === ticks.length - 1;
+  };
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  turn.forEach(b => b.addEventListener('click', () => slides.scrollTo({ left: (at + +b.dataset.go) * slides.clientWidth, behavior: calm ? 'auto' : 'smooth' })));
+  slides.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+
+  const share = $('#share'), status = $('.status');
+  share.addEventListener('click', async () => {
+    if (navigator.share) { try { await navigator.share({ title: share.dataset.title, url: location.href }); } catch { /* closed without sharing */ } return; }
+    try { await navigator.clipboard.writeText(location.href); status.textContent = T.link; } catch { status.textContent = T.noLink; }
+  });
+}
 
 function home() {
   // House: open a room
@@ -73,11 +101,6 @@ function home() {
   addEventListener('pointermove', e => { if (drag) film.scrollLeft = drag[1] + drag[0] - e.clientX; });
   ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { drag = null; }));
   say();
-
-  // Floor plan: drag the wall
-  const cut = $('#cut'), stage = $('#stage');
-  const setCut = () => stage.style.setProperty('--p', cut.value + '%');
-  cut.addEventListener('input', setCut); setCut();
 
   // Finishes: show where a sample sits in the house, and keep it for the message
   const room = $('#room'), dot = $('.dot'), lead = $('.lead'), keep = $('#keep'), samples = $$('.sw button'), liked = new Set();
@@ -149,5 +172,12 @@ function home() {
   $('#copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(body()); status.textContent = T.copied; } catch { status.textContent = T.noCopy; need.select(); }
   });
+  // A project page can send the visitor here with something already picked, as in ?work=0
+  for (const [name, value] of new URLSearchParams(location.search)) {
+    const input = $$('#pickers input').find(i => i.name === name && i.value === value);
+    if (!input) continue;
+    input.checked = true; mine.hidden = false;
+    if (name === 'plan') mark(+value);
+  }
   write();
 }

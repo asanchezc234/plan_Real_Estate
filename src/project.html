@@ -1,0 +1,20 @@
+<article>
+<section class="job dark"><div class="wrap">
+  <div class="job-copy">
+    <a class="tap" href="%HOME%#diary">{All projects|Todos los proyectos}</a>
+    <h1>%P_TITLE%</h1>
+    <p class="job-state">%P_STATE%</p>
+    <p>%P_TEXT%</p>
+    <div class="acts"><a class="btn" href="%HOME%?%P_PICK%#contact">{I want something like this|Quiero algo así}</a><button class="link" type="button" id="share" data-title="%P_TITLE%">{Send this page to someone|Enviar esta página a alguien}</button></div>
+    <p class="status" role="status"></p>
+    %P_VIDEO%
+  </div>
+  <div class="story" id="story">
+    <div class="ticks" aria-hidden="true">%P_TICKS%</div>
+    <div class="slides" tabindex="0" role="region" aria-label="{Project photos|Fotos del proyecto}">%P_SLIDES%</div>
+    <div class="turn"><button type="button" data-go="-1" aria-label="{Previous photo|Foto anterior}"></button><button type="button" data-go="1" aria-label="{Next photo|Foto siguiente}"></button></div>
+  </div>
+</div></section>
+%P_COMPARE%
+<section class="more"><div class="wrap"><h2>{Other projects|Otros proyectos}</h2><ul class="next">%P_OTHERS%</ul></div></section>
+</article>
