@@ -36,6 +36,7 @@ p{max-width:62ch;text-wrap:pretty} a{color:inherit;text-underline-offset:.25em;t
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px} .dark :focus-visible{outline-color:var(--accent)}
 .wrap{width:100%;max-width:1320px;margin-inline:auto;padding-inline:20px}
 .tap{display:inline-flex;align-items:center;min-height:44px} .small{font-size:var(--t-1);line-height:1.5}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip{position:absolute;left:16px;top:-100px;background:var(--navy);color:var(--on-navy);padding:12px 16px;z-index:9} .skip:focus{top:8px}
 html[lang=en] .es,html[lang=es] .en{display:none}
 .ph{background:#fff0bd;color:#4a3800;border-bottom:1px solid #d9ab1e;padding:.08em .35em;font-size:.9em;font-weight:500;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -80,13 +81,28 @@ html[lang=en] .es,html[lang=es] .en{display:none}
 #cut{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:ew-resize;touch-action:pan-y} #cut:focus-visible~.knife::after{outline:2px solid var(--ink);outline-offset:3px}
 .sides{display:flex;justify-content:space-between;color:var(--ink);font-weight:600;font-size:.9375rem;padding-bottom:14px}
 
-/* Uses: four photographs on a field of the logo's teal */
-.uses{background:var(--sea);padding-block:44px} .uses h2{color:#fff} .uses .head{display:grid;gap:8px;padding-bottom:24px} .uses .head p{color:var(--on-sea-soft)}
-.panels{display:grid;gap:2px} .panel:first-child img{filter:contrast(1.18) saturate(1.15)} .panel:nth-child(3) img{object-position:50% 12%} .panel:nth-child(4) img{object-position:50% 40%}
-.panel{position:relative;isolation:isolate;overflow:hidden;min-height:228px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;text-decoration:none}
-.panel img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .3s ease-out}
-.panel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(11,17,50,.94) 0,rgba(11,17,50,.82) 34%,rgba(11,17,50,0) 72%)}
-.panel h3{color:#fff;font-size:var(--t2);font-weight:400;letter-spacing:-.02em;line-height:1.15} .panel p{margin-top:6px;font-size:.9375rem;line-height:1.45;color:#e3e9f3} .panel .go{margin-top:10px;font-weight:600;font-size:.9375rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+/* Our work: a street of five houses, each filled with one real project */
+.work{position:relative;background:linear-gradient(180deg,#0c4b50 0,var(--sea) 100%);padding-top:52px;overflow:hidden} .work h2{color:#fff} .work .head{display:grid;gap:10px} .work .head p{color:var(--on-sea-soft)}
+.street{position:relative;--u:.72px;margin-top:8px} .trees{position:absolute;left:0;bottom:var(--tag);width:100%;height:300px;fill:none;stroke:#4f9a98;stroke-width:1;stroke-linecap:round;opacity:.75} .street{--tag:66px}
+.row{position:relative;display:flex;align-items:flex-end;gap:calc(26*var(--u));overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:34px 20px 0} .row::-webkit-scrollbar{display:none}
+.row::after{content:"";position:absolute;left:0;bottom:0;height:var(--tag);width:calc(1610*var(--u) + 60px);min-width:100%;background:var(--navy);border-top:2px solid var(--on-sea-soft);z-index:0}
+.hs{flex:none;position:relative;z-index:1;width:calc(var(--x)*var(--u));padding:0;border:0;background:none;color:var(--on-navy-soft);font:500 .9375rem/1.25 var(--font);cursor:pointer;scroll-snap-align:center;text-align:center;-webkit-tap-highlight-color:transparent}
+.bx{display:block;position:relative;aspect-ratio:var(--x)/var(--y);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .3s ease-out;filter:brightness(.86) saturate(.8)} .bx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:var(--c)} .bx svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bx .rf{fill:var(--navy);stroke:var(--on-sea-soft);stroke-width:1.2;stroke-linejoin:round} .bx .li{fill:none;stroke:#eaf5f4;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round} .bx .wd{fill:#c9a66b;stroke:var(--navy);stroke-width:.8}
+.hs:hover .bx{filter:none} .hs[aria-selected=true] .bx{filter:none;transform:scale(1.07)} .hs .nm{display:flex;flex-direction:column;justify-content:center;height:var(--tag);padding-top:2px} .hs small{margin-top:3px;font-size:var(--t-1);font-weight:400} .hs[aria-selected=true]{color:#fff} .hs[aria-selected=true] .nm b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em} .hs b{font-weight:600} .hs:focus-visible{outline-offset:2px}
+.lot{background:var(--navy);color:var(--on-navy-soft);padding-block:20px 44px} .lot>.wrap>div{display:grid;gap:18px} .lot>.wrap>div[hidden]{display:none} .lot h3{color:#fff;font-size:var(--t2);font-weight:400;letter-spacing:-.02em;line-height:1.15} .lot .say{display:grid;gap:8px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px} .pics figure:last-child:nth-child(odd){grid-column:1/-1} .pics button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden} .pics img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .4s ease-out} .pics figcaption{padding-top:8px;font-size:var(--t-1);color:var(--on-navy-soft)} .pics button:hover img{transform:scale(1.025)}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;color:#fff} dialog::backdrop{background:rgba(9,13,38,.93)} dialog img{max-width:min(94vw,1100px);max-height:82vh;width:auto;height:auto} dialog p{padding-top:10px;font-size:.9375rem} dialog button{position:fixed;top:10px;right:10px;min-height:44px;padding:0 16px;border:1px solid #8d98c6;border-radius:3px;background:var(--navy);color:#fff;font:500 var(--t0)/1 var(--font);cursor:pointer}
+
+/* How we plan: the purpose first, then one project from drawing to finished */
+.way{background:var(--sky);padding-block:52px} .way .wrap{display:grid;gap:34px} .way .head{display:grid;gap:10px}
+.use{display:grid;border-top:1px solid var(--ink)} .use a{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid #b5c7cb;text-decoration:none} .use h3{font-size:var(--t1);font-weight:500;letter-spacing:-.015em} .use p{font-size:.9375rem;line-height:1.45} .use .go{margin-top:4px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.case{display:grid;gap:22px} .rise{position:relative;background:var(--paper);--a:0;--b:0;--c:0;overflow:hidden;aspect-ratio:760/798} .rise>svg,.rise>img{position:absolute;inset:0;width:100%;height:100%} .rise>img{clip-path:inset(calc(100% - var(--k)*100%) 0 0 0)} .rise .l1{--k:var(--a)} .rise .l2{--k:var(--b)} .rise .l3{--k:var(--c)}
+.rise svg{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round} .rise .th{stroke:#7f96a4;stroke-width:1.1} .rise .dm{stroke:var(--sea);stroke-width:1.4}
+.rise i{position:absolute;inset-inline:0;top:var(--lv);height:2px;margin-top:-1px;background:var(--sea);opacity:var(--on)}
+#lift{display:block;width:100%;height:44px;margin:4px 0 0;background:none;-webkit-appearance:none;appearance:none;cursor:ew-resize} #lift::-webkit-slider-runnable-track{height:2px;background:var(--ink)} #lift::-moz-range-track{height:2px;background:var(--ink)} #lift::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-14px;border:0;border-radius:50%;background:var(--sea)} #lift::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--sea)}
+.case-copy{display:grid;gap:14px;align-content:center} .st4{display:grid;margin-top:4px} .st4 button{display:block;width:100%;min-height:48px;padding:13px 0;border:0;border-top:1px solid #b5c7cb;background:none;color:var(--text);font:400 .9375rem/1.45 var(--font);text-align:left;cursor:pointer} .st4 b{display:block;color:var(--muted);font-size:var(--t0);font-weight:600} .st4 [aria-pressed=true]{border-top-color:var(--ink);box-shadow:inset 0 1px var(--ink)} .st4 [aria-pressed=true] b,.st4 button:hover b{color:var(--ink)}
+.st4 .tx{display:none;padding-top:4px} .st4 [aria-pressed=true] .tx{display:block}
 
 .how{padding-block:52px} .how .wrap{display:grid;gap:26px} .how ol{counter-reset:n;display:grid}
 .how li{counter-increment:n;position:relative;padding:0 0 20px 36px} .how li::before{content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border:1px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:.75rem;font-weight:600;line-height:20px;text-align:center;z-index:1}
@@ -113,7 +129,7 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
 @media(max-width:340px){form .btn{padding-inline:18px}}
 @media(max-width:359px){.top .tel{display:none}}
 @media(max-width:1039px){.stage .t{font-size:26px}.stage .n{font-size:44px}}
-@media(min-width:480px){.logo span{display:block}.panels{grid-template-columns:1fr 1fr}.panel{min-height:300px}}
+@media(min-width:480px){.logo span{display:block}.use{grid-template-columns:1fr 1fr;column-gap:28px}}
 @media(min-width:640px) and (max-width:1039px){:root{--w:min(104vw,880px)}.house{margin-inline:auto;left:20px}.hero-copy{justify-items:start}}
 @media(min-width:1040px){
   :root{--w:min(56vw,800px);--top:60px}
@@ -124,9 +140,12 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
   .section{display:contents} .earth{z-index:0} .house{grid-area:1/1/3/2;justify-self:end;margin:var(--top) -72px 24px 0;z-index:1;align-self:start}
   .under{grid-area:2/1;z-index:1;width:calc(100% - var(--w) + 40px);padding-block:30px 24px;align-content:start;justify-self:start}
   .plan{padding-block:72px 64px} .plan .wrap{grid-template-columns:320px minmax(0,1fr);gap:56px;align-items:center} .stage{margin:0}
-  .uses{padding-block:56px 0} .uses .head{grid-template-columns:1fr 1fr;align-items:end;gap:56px;padding-bottom:28px}
-  .panels{display:flex;height:440px} .panel{flex:1 1 0;min-height:0;padding:26px 24px;transition:flex-grow .3s ease-out} .panel>div{width:min(100%,300px)} .panel p:first-of-type{min-height:4.35em} .panel:hover,.panel:focus-visible{flex-grow:1.45} .panel:focus-visible{outline-offset:-4px;outline-color:#fff}
-  .panel:first-child{padding-left:max(28px,calc((100vw - 1320px)/2 + 28px));flex-grow:1.25} .panel:first-child:hover{flex-grow:1.6}
+  .work{padding-top:64px} .work .head,.way .head{grid-template-columns:1fr 1fr;align-items:end;gap:56px}
+  .street{--u:calc((min(100vw,1560px) - 60px)/1614);margin-top:0} .trees{height:420px} .row{overflow:visible;justify-content:center;padding:56px 0 0} .row::after{width:100%}
+  .lot{padding-block:28px 60px} .lot>.wrap>div{gap:24px} .lot .say{grid-template-columns:1fr 1fr;gap:56px;align-items:start} .lot h3{font-size:var(--t3)}
+  .pics{display:flex;gap:10px} .pics figure{flex:var(--r,1.33) 1 0;min-width:0} .pics img{height:min(25vw,var(--ph,360px));aspect-ratio:auto}
+  .way{padding-block:72px} .way .wrap{gap:56px} .use{grid-template-columns:repeat(4,1fr);column-gap:0} .use a{align-content:start;padding:18px 24px 20px 0;border-bottom:0} .use a+a{padding-left:24px;border-left:1px solid #b5c7cb} .use a:hover h3{color:var(--sea)} .use p{min-height:4.4em}
+  .case{grid-template-columns:minmax(0,1fr) 440px;gap:64px} .case .pic{max-width:680px}
   .how{padding-block:64px} .how ol{grid-template-columns:repeat(4,1fr);margin-top:6px} .how li{padding:42px 28px 0 0} .how li:not(:last-child)::after{left:22px;right:0;top:11px;bottom:auto;width:auto;height:1px}
   .ask{padding-block:64px} .ask .wrap{grid-template-columns:320px minmax(0,1fr);gap:56px} .faq h2{font-size:var(--t3)}
   .final{padding-block:64px 28px} .home{display:block;align-self:end;margin-bottom:-49px} .final-copy{grid-template-rows:auto auto auto 1fr} .final .wrap{grid-template-columns:1fr 440px;gap:48px 72px} .site{grid-column:1/-1;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}

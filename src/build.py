@@ -39,7 +39,7 @@ def tree(x, y, size, seed):
     branch(x, y, math.pi / 2, size, 7)
     return "".join(d)
 
-s = s.replace("%TREE%", tree(728, 520, 64, 11)).replace("%TREE2%", tree(468, 209, 27, 5)).replace("%BEFORE%", plan.before()).replace("%AFTER%", plan.after())
+s = s.replace("%TREE%", tree(728, 520, 64, 11)).replace("%TREES%", "".join(tree(x, 300, n, seed) for x, n, seed in [(232, 56, 3), (640, 50, 11), (905, 58, 8), (1180, 50, 21), (1440, 60, 14)])).replace("%TREE2%", tree(468, 209, 27, 5)).replace("%BEFORE%", plan.before()).replace("%AFTER%", plan.after())
 topics = {"t1": "Property flip|Remodelación para reventa", "t2": "Short-term rental|Alquiler de corta estadía",
           "t3": "Co-living conversion|Conversión a co-living", "t4": "Interior renovation|Renovación interior"}
 for k, v in topics.items():
