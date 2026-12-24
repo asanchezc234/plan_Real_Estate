@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action mailto:; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Renovación de casas en Atlanta, GA | IQ Home Renovations</title>
 <meta name="description" content="Renovación de casas en Atlanta, GA para reventa, Airbnb y conversiones a PadSplit y co-living. Llama a IQ Home Renovations al (678) 373-7491.">
@@ -165,6 +165,7 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
 @media(max-width:1039px){.stage .t{font-size:26px}.stage .n{font-size:44px}}
 @media(min-width:480px){.logo span{display:block}.top .tel{display:inline-flex}.panels{grid-template-columns:1fr 1fr}.panel{min-height:460px}}
 @media(min-width:640px) and (max-width:1039px){:root{--w:min(104vw,880px)}.house{margin-inline:auto;left:20px}.hero-copy{justify-items:start}}
+@media(min-width:720px) and (max-width:1039px){.job .wrap{grid-template-columns:minmax(0,1fr) 340px;gap:40px} .compare .wrap{grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:center} .next{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1040px){
   :root{--w:min(56vw,800px);--top:60px}
   body{padding-bottom:0} .bar{display:none} .wrap{padding-inline:28px} h1{font-size:clamp(2.65rem,3.7vw,3.3rem)} h2{font-size:var(--t4)}
@@ -337,13 +338,14 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
     </div>
     <a class="btn" href="tel:+16783737491">Llamar al (678) 373-7491</a>
   </div>
-  <form id="form" action="mailto:iq.home.r@gmail.com" method="post" enctype="text/plain" novalidate>
+  <form id="form" novalidate>
     <h3>O envíalo por correo</h3>
     <div class="field"><label for="f1">Nombre</label><input id="f1" name="name" autocomplete="name" required aria-describedby="e1"><span class="err" id="e1"></span></div>
     <div class="field"><label for="f2">Teléfono</label><input id="f2" name="phone" type="tel" autocomplete="tel" required aria-describedby="e2"><span class="err" id="e2"></span></div>
     <div class="field"><label for="f3">Tu mensaje, edítalo como quieras</label><textarea id="f3" name="need" rows="5" required aria-describedby="e3"></textarea><span class="err" id="e3"></span></div>
     <button class="link" type="button" id="redo" hidden>Escribirlo de nuevo con lo que elegí</button>
     <div class="send"><button class="btn" type="submit">Abrirlo en mi correo</button><button class="link" type="button" id="copy">Copiar el mensaje</button></div>
+    <noscript><p>Este formulario necesita JavaScript. Escríbenos a <a href="mailto:iq.home.r@gmail.com">iq.home.r@gmail.com</a>.</p></noscript>
     <p class="status" role="status"></p>
     <small>Esta página no envía ni guarda nada. <a href="../es/privacy.html">Privacidad</a></small>
   </form>

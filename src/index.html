@@ -123,13 +123,14 @@
     </div>
     <a class="btn" href="tel:+16783737491">{Call (678) 373-7491|Llamar al (678) 373-7491}</a>
   </div>
-  <form id="form" action="mailto:iq.home.r@gmail.com" method="post" enctype="text/plain" novalidate>
+  <form id="form" novalidate>
     <h3>{Or send it by email|O envíalo por correo}</h3>
     <div class="field"><label for="f1">{Name|Nombre}</label><input id="f1" name="name" autocomplete="name" required aria-describedby="e1"><span class="err" id="e1"></span></div>
     <div class="field"><label for="f2">{Phone|Teléfono}</label><input id="f2" name="phone" type="tel" autocomplete="tel" required aria-describedby="e2"><span class="err" id="e2"></span></div>
     <div class="field"><label for="f3">{Your message, edit it as you like|Tu mensaje, edítalo como quieras}</label><textarea id="f3" name="need" rows="5" required aria-describedby="e3"></textarea><span class="err" id="e3"></span></div>
     <button class="link" type="button" id="redo" hidden>{Write it again from my choices|Escribirlo de nuevo con lo que elegí}</button>
     <div class="send"><button class="btn" type="submit">{Open it in my email|Abrirlo en mi correo}</button><button class="link" type="button" id="copy">{Copy the message|Copiar el mensaje}</button></div>
+    <noscript><p>{This form needs JavaScript. Write to us at|Este formulario necesita JavaScript. Escríbenos a} <a href="mailto:iq.home.r@gmail.com">iq.home.r@gmail.com</a>.</p></noscript>
     <p class="status" role="status"></p>
     <small>{Nothing is sent or stored by this page.|Esta página no envía ni guarda nada.} <a href="%BASE%%PRIVACY%">{Privacy|Privacidad}</a></small>
   </form>
