@@ -2,7 +2,7 @@
 import pathlib
 from PIL import Image
 
-INK, WOOD, SKY, FINE = "#141b47", "#c9a66b", "#e6e0d4", "#a59c8a"
+INK, WOOD, FINE = "#141b47", "#c9a66b", "#87a7b2"
 img = pathlib.Path(__file__).parent / "img"
 
 def block(*rects):
@@ -13,7 +13,7 @@ def fill(d, color=INK): return f'<path fill="{color}" d="{d}"/>'
 def line(d, color=INK, w=1.3): return f'<path fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" d="{d}"/>'
 def ground(g, h, x1, x2):
     """Ground on both sides of the house, and the earth under it."""
-    return fill(f"M-900 {g}H2164V{h + 2}H-900Z", SKY) + line(f"M-900 {g}H{x1}M{x2} {g}H2164", INK, 2)
+    return line(f"M-900 {g}H{x1}M{x2} {g}H2164", INK, 2)
 
 # Room: x, y, width, height, name, finished photo, its caption, photo during the work, its caption.
 # purpose and time stay empty until the owner gives them; an empty value shows nothing.
@@ -26,7 +26,7 @@ HOUSES = {
     draw=lambda tree: ground(570, 660, 600, 600) + line(tree(52, 570, 46, 9), FINE, 1.1)
         + fill("M90 372 118 330H424V372Z") + fill("M108 372H416V570H108Z", "#2a3157")
         + line("".join(f"M108 {y}H416" for y in range(388, 570, 16)) + "".join(f"M{x + (y % 32 == 20) * 14} {y - 16}v16" for y in range(404, 570, 16) for x in range(122, 404, 28)), "#48528c", .8)
-        + '<path fill="#f5f3ee" d="M170 420h62v70h-62zM290 420h62v70h-62z"/>' + line("M201 420v70M170 455h62M321 420v70M290 455h62")
+        + '<path fill="#eaf3f5" d="M170 420h62v70h-62zM290 420h62v70h-62z"/>' + line("M201 420v70M170 455h62M321 420v70M290 455h62")
         + "".join(f'<path fill="{WOOD}" stroke="{INK}" stroke-width=".8" d="M{x} 480h12v82h-12z"/>' + fill(f"M{x - 9} 562h30v14h-30z", FINE) for x in (428, 810, 1022, 1234))
         + block((428, 172, 12, 308), (810, 184, 12, 296), (1022, 184, 12, 296), (1234, 172, 12, 308), (428, 468, 818, 12))
         + line("M440 172H1234M536 134V172M640 94V172M744 54V172M837 20V172M930 54V172M1034 94V172M1138 134V172", FINE)
