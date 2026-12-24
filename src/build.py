@@ -1,7 +1,7 @@
 """Builds ../index.html, ../privacy.html, ../404.html, ../assets/ and ../sitemap.xml.
 {English|Español} becomes a pair of language spans; {{name}} becomes the address of a file in assets/."""
 import base64, datetime, hashlib, math, pathlib, random, re, shutil
-import plan
+import houses, plan
 
 # Public address. Change it here when the site moves to its own domain.
 SITE = "https://asanchezc234.github.io/plan_Real_Estate/"
@@ -9,25 +9,6 @@ SITE = "https://asanchezc234.github.io/plan_Real_Estate/"
 # WhatsApp number in international format, digits only, such as "16785550100".
 # Confirmed by the owner on 2026-12-24. Empty: the page offers calls and email only.
 WHATSAPP = "16783737491"
-
-# What each house on the street achieved. Only confirmed facts: an empty value shows no row.
-HOUSES = {
-    "a": {"purpose": "", "time": "",
-          "work": "Structure, roof, siding, screened porch and a bathroom.|Estructura, techo, revestimiento, porche en malla y un baño.",
-          "result": "One more room, with a porch facing the yard.|Un cuarto más, con porche hacia el patio."},
-    "b": {"purpose": "", "time": "",
-          "work": "Kitchen cabinets and counters, and a built-in bench with hooks and shelves.|Gabinetes y mesones de cocina, y una banca a la medida con ganchos y repisas.",
-          "result": "The lower level now works as an entrance with a place for everything.|El nivel inferior ahora funciona como entrada, con un lugar para cada cosa."},
-    "c": {"purpose": "", "time": "",
-          "work": "Walls, floor and kitchen.|Paredes, piso y cocina.",
-          "result": "Living room, kitchen and deck doors in one open space.|Sala, cocina y puertas a la terraza en un solo espacio abierto."},
-    "d": {"purpose": "", "time": "", "work": "",
-          "result": "Kitchen, table and sofa share one long room.|La cocina, la mesa y el sofá comparten un solo espacio largo."},
-    "e": {"purpose": "", "time": "",
-          "work": "The kitchen went from a dark floor to grey planks.|La cocina pasó de un piso oscuro a tablones grises.",
-          "result": "One grey plank floor from the living room to the bedroom.|Un mismo piso gris de tablones, de la sala al cuarto."},
-}
-ROWS = {"purpose": "Planned for|Pensada para", "time": "Time on site|Duración de la obra", "work": "Work done|Qué se hizo", "result": "Result|Resultado"}
 
 here = pathlib.Path(__file__).parent
 s = (here / "index.src.html").read_text(encoding="utf-8")
@@ -45,10 +26,6 @@ def both(html):
 def contact(html):
     """[[wa:A||B]] keeps A when there is a WhatsApp number and B when there is none."""
     return re.sub(r"\[\[wa:(.*?)\|\|(.*?)\]\]", lambda m: m[1] if WHATSAPP else m[2], html, flags=re.S).replace("%WA%", WHATSAPP)
-
-def results(house):
-    rows = "".join(f"<div><dt>{{{ROWS[k]}}}</dt><dd>{{{v}}}</dd></div>" for k, v in HOUSES[house].items() if v)
-    return f'<dl class="res">{rows}</dl>'
 
 def secure(html):
     """Lets the browser run only this page's own script, fonts and pictures."""
@@ -69,7 +46,7 @@ def tree(x, y, size, seed):
     branch(x, y, math.pi / 2, size, 7)
     return "".join(d)
 
-s = contact(re.sub(r"%RESULTS-(\w)%", lambda m: results(m[1]), s))
+s = contact(re.sub(r"%HOUSE-(\w)%", lambda m: houses.panel(m[1], tree), s))
 s = s.replace("%TREE%", tree(728, 520, 64, 11)).replace("%TREES%", "".join(tree(x, 300, n, seed) for x, n, seed in [(232, 56, 3), (640, 50, 11), (905, 58, 8), (1180, 50, 21), (1440, 60, 14)])).replace("%TREE2%", tree(468, 209, 27, 5)).replace("%BEFORE%", plan.before()).replace("%AFTER%", plan.after())
 topics = {"t1": "Property flip|Remodelación para reventa", "t2": "Short-term rental|Alquiler de corta estadía",
           "t3": "Co-living conversion|Conversión a co-living", "t4": "Interior renovation|Renovación interior"}
