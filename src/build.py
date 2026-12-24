@@ -48,6 +48,8 @@ main, script = body.rsplit("<script>", 1)
 main = both(main)
 s = head + "<body>" + main + "<script>" + script
 s = s.replace("{{font}}", asset(here / "mona-sans.woff2"))
+for p in (here / "img").glob("icon*"):  # tab and phone icons, linked by name in the page heads
+    asset(p)
 for p in (here / "img").glob("*.webp"):
     if "{{" + p.stem + "}}" in s:
         s = s.replace("{{" + p.stem + "}}", asset(p))
