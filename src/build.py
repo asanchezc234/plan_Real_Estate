@@ -9,8 +9,7 @@ SITE = "https://asanchezc234.github.io/plan_Real_Estate/"
 here = pathlib.Path(__file__).parent
 s = (here / "index.src.html").read_text(encoding="utf-8")
 assets = here.parent / "assets"
-shutil.rmtree(assets, ignore_errors=True)
-assets.mkdir()
+assets.mkdir(exist_ok=True)
 
 def asset(p):
     shutil.copyfile(p, assets / p.name)

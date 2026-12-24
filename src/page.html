@@ -20,8 +20,9 @@
 %CONTENT%</main>
 <script>
 const root=document.documentElement;let saved;try{saved=localStorage.getItem('lang')}catch{}
-if((saved||navigator.language||'').startsWith('es'))root.lang='es';
-document.getElementById('lang').addEventListener('click',()=>{root.lang=root.lang==='en'?'es':'en';try{localStorage.setItem('lang',root.lang)}catch{}});
+const names={en:document.title,es:(document.title.startsWith('Privacy')?'Privacidad':'Página no encontrada')+document.title.slice(document.title.indexOf(' \u007c '))},set=l=>{root.lang=l;document.title=names[l]};
+if((new URLSearchParams(location.search).get('lang')||saved||navigator.language||'').startsWith('es'))set('es');
+document.getElementById('lang').addEventListener('click',()=>{set(root.lang==='en'?'es':'en');try{localStorage.setItem('lang',root.lang)}catch{}});
 </script>
 </body>
 </html>
