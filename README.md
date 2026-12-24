@@ -6,11 +6,13 @@
 
 Todo menos `og.jpg` se genera: edita `src/` y ejecuta `python3 src/build.py`. La dirección pública está en `SITE`, al inicio de `src/build.py`.
 
+Al inicio de ese archivo también están `WHATSAPP` (número confirmado; vacío, la página ofrece solo llamada y correo) y `HOUSES` (para qué era cada casa, cuánto duró la obra y qué se logró; un dato vacío no se muestra).
+
 En los textos, `{English|Español}` contiene las dos versiones. Los datos por confirmar están entre corchetes y resaltados en amarillo.
 
 ## Qué usa la página
 
-Páginas estáticas en GitHub Pages. Sin plugins, base de datos, cookies, analítica ni servicios de terceros. El formulario abre el correo del visitante.
+Páginas estáticas en GitHub Pages. Sin plugins, base de datos, cookies, analítica ni servicios de terceros. El formulario abre WhatsApp o el correo del visitante con el mensaje escrito.
 
 ## Revisión
 
