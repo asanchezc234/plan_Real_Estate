@@ -2,7 +2,7 @@
 import pathlib
 from PIL import Image
 
-INK, WOOD, SKY, FINE = "#141b47", "#c9a66b", "#e6eff0", "#8fa0b4"
+INK, WOOD, SKY, FINE = "#141b47", "#c9a66b", "#e6e0d4", "#a59c8a"
 img = pathlib.Path(__file__).parent / "img"
 
 def block(*rects):
@@ -23,10 +23,10 @@ HOUSES = {
     rooms=[(440, 184, 370, 284, "The new room|El cuarto nuevo", "a-frame", "During: the inside, framed|Durante: el interior en estructura", None, None),
            (822, 184, 200, 284, "Bathroom|Baño", "a-bath", "After: bathroom|Después: baño", None, None),
            (1034, 184, 200, 284, "Shower|Ducha", "a-shower", "After: shower|Después: ducha", None, None)],
-    draw=lambda tree: ground(570, 660, 600, 600) + line(tree(52, 570, 46, 9), "#9db3bb", 1.1)
-        + fill("M90 372 118 330H424V372Z") + fill("M108 372H416V570H108Z", "#232b62")
+    draw=lambda tree: ground(570, 660, 600, 600) + line(tree(52, 570, 46, 9), FINE, 1.1)
+        + fill("M90 372 118 330H424V372Z") + fill("M108 372H416V570H108Z", "#2a3157")
         + line("".join(f"M108 {y}H416" for y in range(388, 570, 16)) + "".join(f"M{x + (y % 32 == 20) * 14} {y - 16}v16" for y in range(404, 570, 16) for x in range(122, 404, 28)), "#48528c", .8)
-        + '<path fill="#fcfdfd" d="M170 420h62v70h-62zM290 420h62v70h-62z"/>' + line("M201 420v70M170 455h62M321 420v70M290 455h62")
+        + '<path fill="#f5f3ee" d="M170 420h62v70h-62zM290 420h62v70h-62z"/>' + line("M201 420v70M170 455h62M321 420v70M290 455h62")
         + "".join(f'<path fill="{WOOD}" stroke="{INK}" stroke-width=".8" d="M{x} 480h12v82h-12z"/>' + fill(f"M{x - 9} 562h30v14h-30z", FINE) for x in (428, 810, 1022, 1234))
         + block((428, 172, 12, 308), (810, 184, 12, 296), (1022, 184, 12, 296), (1234, 172, 12, 308), (428, 468, 818, 12))
         + line("M440 172H1234M536 134V172M640 94V172M744 54V172M837 20V172M930 54V172M1034 94V172M1138 134V172", FINE)
@@ -37,7 +37,7 @@ HOUSES = {
     rooms=[(550, 158, 693, 353, "The front|La fachada", "b-front", "After: the front|Después: la fachada", None, None),
            (176, 249, 362, 250, "The kitchen|La cocina", "b-kitchen", "After: the same kitchen|Después: la misma cocina", "b-install", "During: cabinets going in|Durante: instalando gabinetes"),
            (562, 392, 400, 268, "The entrance, downstairs|La entrada, abajo", "b-mud", "After: mudroom|Después: la entrada", "b-mud-before", "During: bench and shelf, unpainted|Durante: banca y repisa sin pintar")],
-    draw=lambda tree: ground(511, 730, 164, 1255) + line(tree(76, 511, 40, 5), "#9db3bb", 1.1)
+    draw=lambda tree: ground(511, 730, 164, 1255) + line(tree(76, 511, 40, 5), FINE, 1.1)
         + line("M250 236V249M330 227V249M410 218V249M490 209V249", FINE)
         + block((164, 240, 12, 271), (164, 499, 398, 12), (538, 200, 12, 311), (550, 380, 12, 292), (962, 380, 12, 292), (550, 380, 424, 12), (550, 660, 424, 12), (970, 380, 26, 131), (1243, 380, 12, 131))
         + fill("M144 254 550 208V192L144 238Z") + fill("M974 338H1200L1268 382V390H974Z"),
@@ -47,7 +47,7 @@ HOUSES = {
     text="Opened down to the studs, then closed again around the same fireplace. Living room, kitchen and deck doors now share one space.|Se abrió hasta la estructura y se cerró alrededor de la misma chimenea. La sala, la cocina y las puertas a la terraza ahora comparten un solo espacio.",
     rooms=[(232, 255, 548, 290, "The living room|La sala", "c-open", "After: the same room|Después: la misma sala", "c-gut", "During: opened to the studs|Durante: abierta hasta la estructura"),
            (792, 255, 390, 290, "Fireplace and deck doors|Chimenea y terraza", "c-fire", "After: fireplace and deck doors|Después: chimenea y puertas a la terraza", None, None)],
-    draw=lambda tree: ground(557, 660, 220, 1194) + line(tree(120, 557, 50, 14), "#9db3bb", 1.1)
+    draw=lambda tree: ground(557, 660, 220, 1194) + line(tree(120, 557, 50, 14), FINE, 1.1)
         + fill("M1010 92H1064V230H1010Z") + fill("M1003 86H1071V94H1003Z")
         + line("M232 243H1182M330 214V243M430 188V243M530 162V243M630 136V243M707 118V243M784 136V243M884 162V243M984 188V243M1084 214V243", FINE)
         + block((220, 243, 12, 314), (780, 243, 12, 314), (1182, 243, 12, 314), (220, 545, 974, 12))
@@ -59,7 +59,7 @@ HOUSES = {
     rooms=[(152, 262, 388, 283, "The living room|La sala", "d-living", "Finished: living room|Terminada: sala", None, None),
            (552, 215, 310, 330, "The kitchen|La cocina", "d-kitchen", "Finished: kitchen|Terminada: cocina", None, None),
            (874, 262, 370, 283, "The bedroom|El cuarto", "d-bed", "Finished: bedroom|Terminada: cuarto", None, None)],
-    draw=lambda tree: ground(557, 660, 140, 1256) + line(tree(66, 557, 44, 21), "#9db3bb", 1.1)
+    draw=lambda tree: ground(557, 660, 140, 1256) + line(tree(66, 557, 44, 21), FINE, 1.1)
         + line("M230 244V262M310 236V262M390 228V262M470 220V262M944 220V262M1024 228V262M1104 236V262M1184 244V262", FINE)
         + line("M552 203H862M600 104V203M654 80V203M707 54V203M760 80V203M814 104V203", FINE)
         + block((140, 250, 12, 307), (540, 200, 12, 357), (862, 200, 12, 357), (1244, 250, 12, 307), (140, 545, 1116, 12))
@@ -71,7 +71,7 @@ HOUSES = {
     rooms=[(152, 292, 370, 253, "The bedroom|El cuarto", "e-bed", "Finished: bedroom|Terminada: cuarto", None, None),
            (534, 246, 390, 299, "The living room|La sala", "e-living", "Finished: living room|Terminada: sala", None, None),
            (936, 190, 300, 355, "The kitchen|La cocina", "e-kitchen", "Finished: kitchen|Terminada: cocina", None, None)],
-    draw=lambda tree: ground(557, 660, 140, 1248) + line(tree(66, 557, 44, 14), "#9db3bb", 1.1)
+    draw=lambda tree: ground(557, 660, 140, 1248) + line(tree(66, 557, 44, 14), FINE, 1.1)
         + line("M152 292H522M534 246H924M936 190H1236M240 272V292M330 260V292M420 248V292M630 220V246M730 206V246M830 193V246M1010 169V190M1090 158V190M1170 147V190", FINE)
         + block((140, 276, 12, 281), (522, 230, 12, 327), (924, 176, 12, 381), (1236, 136, 12, 421), (140, 545, 1108, 12))
         + fill("M112 292 1276 136V120L112 276Z"),
