@@ -3,16 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+%SECURITY%
 <title>Home Renovations in Atlanta, GA | IQ Home Renovations</title>
 <meta name="description" content="Home renovations in Atlanta, GA for property flips, Airbnb rentals and PadSplit co-living conversions. Call IQ Home Renovations at (678) 373-7491.">
-<link rel="canonical" href="https://iqhomerenovationsgroup.com/">
+<link rel="canonical" href="%SITE%">
 <meta name="theme-color" content="#141b47">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IQ Home Renovations">
 <meta property="og:title" content="Home Renovations in Atlanta, GA | IQ Home Renovations">
 <meta property="og:description" content="Renovations for property flips, Airbnb rentals and PadSplit co-living conversions. Call (678) 373-7491.">
-<meta property="og:url" content="https://iqhomerenovationsgroup.com/">
-<meta property="og:image" content="https://iqhomerenovationsgroup.com/og.jpg">
+<meta property="og:url" content="%SITE%">
+<meta property="og:image" content="%SITE%og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IQ Home Renovations, Atlanta">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="{{font}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{bath}}" as="image" type="image/webp">
 <link rel="icon" href="{{mark}}">
 <!-- Add "streetAddress", "postalCode" and "openingHours" here once the owner confirms them. -->
 <script type="application/ld+json">
@@ -21,8 +28,8 @@
   "@type": "GeneralContractor",
   "name": "IQ Home Renovations",
   "legalName": "IQ Home Renovations Group LLC",
-  "url": "https://iqhomerenovationsgroup.com/",
-  "image": "https://iqhomerenovationsgroup.com/og.jpg",
+  "url": "%SITE%",
+  "image": "%SITE%og.jpg",
   "telephone": "+1-678-373-7491",
   "email": "iq.home.r@gmail.com",
   "address": {"@type": "PostalAddress", "addressLocality": "Atlanta", "addressRegion": "GA", "addressCountry": "US"},
@@ -32,7 +39,7 @@
 }
 </script>
 <style>
-@font-face{font-family:"Mona Sans";src:url({{font}}) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url({{font}}) format("woff2");font-weight:300 600;font-display:swap}
 /* Rebrand here */
 :root{
   --paper:#fcfdfd; --sky:#e6eff0; --mist:#f1f5f6; --line:#cdd8dc;
@@ -46,7 +53,7 @@
   --w:125vw; --top:8px; /* size and offset of the house drawing: its ground line sits at 65% of its width */
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding:72px 0 84px}
 body{margin:0;background:var(--paper);color:var(--text);font:400 var(--t0)/1.55 var(--font);padding-bottom:65px;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,address{margin:0} ul,ol{padding:0;list-style:none} address{font-style:normal}
 img,svg{display:block} h1,h2,h3{color:var(--ink);text-wrap:balance}
@@ -65,7 +72,9 @@ html[lang=en] .es,html[lang=es] .en{display:none}
 .top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
 .logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--ink);font-size:.9375rem;font-weight:600;line-height:1.15;letter-spacing:-.01em} .logo img{width:46px;height:36px;mix-blend-mode:multiply} .logo span{display:none}
-.top nav{display:none} .top-r{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.top nav{display:none} .top.open nav{display:block;position:absolute;inset:100% 0 auto;background:var(--paper);border-block:1px solid var(--line);padding:6px 20px 10px} .top.open nav a{display:flex;min-height:48px;color:var(--ink);font-weight:500;text-decoration:none} .top.open nav li+li{border-top:1px solid var(--line)}
+.menu{width:44px;height:44px;margin-right:-11px;padding:0;border:0;cursor:pointer;background:linear-gradient(var(--ink),var(--ink)) 50% 17px/22px 1.6px no-repeat,linear-gradient(var(--ink),var(--ink)) 50% 26px/22px 1.6px no-repeat}
+ .top-r{display:flex;align-items:center;gap:6px;color:var(--ink)}
 .lang{min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--muted);font:500 .9375rem/1 var(--font);cursor:pointer} .lang:hover{color:var(--ink)} .tel{font-weight:600;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* Hero: sky, ground line, earth */
@@ -123,17 +132,21 @@ summary::after{content:"";flex:none;width:11px;height:11px;background:linear-gra
 form{display:grid;gap:14px;align-content:start} form h3{color:var(--on-navy)} .field{display:grid;gap:2px} label{font-size:var(--t-1);font-weight:500;color:var(--on-navy-soft)}
 input:not([type=range]),textarea{width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid #7d88b8;border-radius:0;background:none;color:var(--on-navy);font:400 var(--t0)/1.4 var(--font);transition:border-color .2s ease-out} textarea{resize:vertical} input:focus,textarea:focus{border-color:var(--accent)}
 .field [aria-invalid=true]{border-color:#ffb4a8} .err{color:#ffb4a8;font-size:var(--t-1)} .err:empty,.status:empty{display:none} .status{color:var(--on-navy)}
+.copy{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--on-navy);font:500 var(--t0)/1.4 var(--font);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer} .copy[hidden]{display:none}
 form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:inset 0 0 0 1px #8d98c6} form .btn:hover{background:var(--navy-2)}
+.page{padding-block:56px 72px} .page .wrap{display:grid;gap:16px;justify-items:start} .page h2{font-size:var(--t1);font-weight:600;letter-spacing:-.01em;margin-top:14px} .page .btn{margin-top:14px} .page .acts .btn{margin:0}
 .site{border-top:1px solid var(--navy-line);padding-top:22px;display:grid;gap:14px;font-size:.9375rem} .site strong{color:var(--on-navy);font-weight:600} .site a{color:var(--on-navy)}
 .bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))} .bar .btn{width:100%}
 
+@media(max-width:340px){form .btn{padding-inline:18px}}
+@media(max-width:359px){.top .tel{display:none}}
 @media(max-width:1039px){.stage .t{font-size:26px}.stage .n{font-size:44px}}
 @media(min-width:480px){.logo span{display:block}.panels{grid-template-columns:1fr 1fr}.panel{min-height:300px}}
 @media(min-width:640px) and (max-width:1039px){:root{--w:min(104vw,880px)}.house{margin-inline:auto;left:20px}.hero-copy{justify-items:start}}
 @media(min-width:1040px){
   :root{--w:min(56vw,800px);--top:60px}
-  body{padding-bottom:0} .bar{display:none} .wrap{padding-inline:28px} h1{font-size:clamp(2.65rem,3.7vw,3.3rem)} h2{font-size:var(--t4)}
-  .top .wrap{min-height:64px} .top nav{display:block} .top nav ul{display:flex;gap:30px} .top nav a{text-decoration:none;font-size:.9375rem;font-weight:500;color:var(--text)} .top nav a:hover{color:var(--ink)}
+  html{scroll-padding-bottom:0} body{padding-bottom:0} .bar,.menu{display:none} .wrap{padding-inline:28px} h1{font-size:clamp(2.65rem,3.7vw,3.3rem)} h2{font-size:var(--t4)}
+  .top .wrap{min-height:64px} .top nav,.top.open nav{display:block;position:static;padding:0;border:0} .top nav ul{display:flex;gap:30px} .top nav a,.top.open nav a{text-decoration:none;font-size:.9375rem;font-weight:500;color:var(--text)} .top nav a:hover{color:var(--ink)}
   .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:calc(var(--top) + var(--w)*.65) auto}
   .hero-copy{grid-area:1/1;align-content:center;padding:0;width:calc(100% - var(--w) + 64px);gap:20px} .hero-copy>p{font-size:1.0625rem}
   .section{display:contents} .earth{z-index:0} .house{grid-area:1/1/3/2;justify-self:end;margin:var(--top) -72px 24px 0;z-index:1;align-self:start}
@@ -155,7 +168,7 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#main" aria-label="IQ Home Renovations"><img src="{{mark}}" width="46" height="36" alt=""><span>IQ Home<br>Renovations</span></a>
-  <nav aria-label="Main"><ul>
+  <nav id="nav" aria-label="Main" data-es="Principal"><ul>
     <li><a class="tap" href="#services">{Services|Servicios}</a></li>
     <li><a class="tap" href="#projects">{Projects|Proyectos}</a></li>
     <li><a class="tap" href="#process">{Process|Proceso}</a></li>
@@ -164,6 +177,7 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
   <div class="top-r">
     <button class="lang" type="button" id="lang"><span class="en" lang="es">Español</span><span class="es" lang="en">English</span></button>
     <a class="tel tap" href="tel:+16783737491">(678) 373-7491</a>
+    <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-es="Menú"></button>
   </div>
 </div></header>
 
@@ -175,7 +189,7 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
     <div class="acts"><a class="btn" href="tel:+16783737491">{Call (678) 373-7491|Llamar al (678) 373-7491}</a><a class="tap" href="#contact">{Email your project|Escribir sobre mi proyecto}</a></div>
   </div>
   <div class="section"><div class="earth"></div>
-    <svg class="house" viewBox="0 0 800 700" role="group" aria-label="House cut open to show four rooms from IQ Home job sites">
+    <svg class="house" viewBox="0 0 800 700" role="group" aria-label="House cut open to show four rooms from IQ Home job sites" data-es="Casa en corte con cuatro cuartos de obras de IQ Home">
       <path class="ln tr" d="%TREE%"/>
       <path class="solid" d="M456 88h30v84h-30z"/>
       <path class="solid" fill-rule="evenodd" d="M92 520V246L340 70 588 246V520ZM104 306V253L340 86 576 253V306ZM104 320H334V508H104ZM346 320H576V508H346Z"/>
@@ -183,10 +197,10 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
       <path class="glass" d="M92 372h12v72H92zM576 372h12v72h-12z"/><path class="ln" d="M98 372v72M582 372v72"/>
       <path class="ln" d="M588 338 672 362V368H588M660 368V506M666 368V506M588 506H684V520M588 470H660M604 470V506M618 470V506M632 470V506M646 470V506M684 512H700V520"/>
       <path class="conc" fill-rule="evenodd" d="M86 521H594V690H86ZM104 534H576V672H104Z"/>
-      <g class="rm" role="button" tabindex="0" data-rm="bath" aria-pressed="true" aria-label="Upstairs: bathroom"><clipPath id="c-bath"><path d="M104 306V253L340 86 576 253V306Z"/></clipPath><image href="{{bath}}" x="104" y="40" width="472" height="268" preserveAspectRatio="xMidYMid slice" clip-path="url(#c-bath)"/><path class="o" d="M104 306V253L340 86 576 253V306Z"/></g>
-      <g class="rm" role="button" tabindex="0" data-rm="kitchen" aria-pressed="false" aria-label="Main floor: kitchen"><clipPath id="c-kitchen"><path d="M104 320H334V508H104Z"/></clipPath><image href="{{kitchen}}" x="96" y="320" width="246" height="188" preserveAspectRatio="xMidYMid slice" clip-path="url(#c-kitchen)"/><path class="o" d="M104 320H334V508H104Z"/></g>
-      <g class="rm" role="button" tabindex="0" data-rm="living" aria-pressed="false" aria-label="Main floor: living room"><clipPath id="c-living"><path d="M346 320H576V508H346Z"/></clipPath><image href="{{living}}" x="340" y="320" width="280" height="188" preserveAspectRatio="xMidYMid slice" clip-path="url(#c-living)"/><path class="o" d="M346 320H576V508H346Z"/></g>
-      <g class="rm" role="button" tabindex="0" data-rm="basement" aria-pressed="false" aria-label="Basement"><clipPath id="c-basement"><path d="M104 534H576V672H104Z"/></clipPath><image href="{{basement}}" x="104" y="511" width="472" height="184" preserveAspectRatio="xMidYMid slice" clip-path="url(#c-basement)"/><path class="o" d="M104 534H576V672H104Z"/></g>
+      <g class="rm" role="button" tabindex="0" data-rm="bath" aria-pressed="true" aria-label="Upstairs: bathroom" data-es="Arriba: baño"><clipPath id="c-bath"><path d="M104 306V253L340 86 576 253V306Z"/></clipPath><image href="{{bath}}" x="104" y="40" width="472" height="268" preserveAspectRatio="xMidYMid slice" clip-path="url(#c-bath)"/><path class="o" d="M104 306V253L340 86 576 253V306Z"/></g>
+      <g class="rm" role="button" tabindex="0" data-rm="kitchen" aria-pressed="false" aria-label="Main floor: kitchen" data-es="Planta principal: cocina"><clipPath id="c-kitchen"><path d="M104 320H334V508H104Z"/></clipPath><image href="{{kitchen}}" x="96" y="320" width="246" height="188" preserveAspectRatio="xMidYMid slice" clip-path="url(#c-kitchen)"/><path class="o" d="M104 320H334V508H104Z"/></g>
+      <g class="rm" role="button" tabindex="0" data-rm="living" aria-pressed="false" aria-label="Main floor: living room" data-es="Planta principal: sala"><clipPath id="c-living"><path d="M346 320H576V508H346Z"/></clipPath><image href="{{living}}" x="340" y="320" width="280" height="188" preserveAspectRatio="xMidYMid slice" clip-path="url(#c-living)"/><path class="o" d="M346 320H576V508H346Z"/></g>
+      <g class="rm" role="button" tabindex="0" data-rm="basement" aria-pressed="false" aria-label="Basement" data-es="Sótano"><clipPath id="c-basement"><path d="M104 534H576V672H104Z"/></clipPath><image href="{{basement}}" x="104" y="511" width="472" height="184" preserveAspectRatio="xMidYMid slice" clip-path="url(#c-basement)"/><path class="o" d="M104 534H576V672H104Z"/></g>
     </svg>
     <div class="under">
       <div aria-live="polite">
@@ -217,7 +231,7 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
     <div class="stage" id="stage">
       <svg viewBox="0 0 900 420" aria-hidden="true">%BEFORE%</svg>
       <svg class="a" viewBox="0 0 900 420" aria-hidden="true">%AFTER%</svg>
-      <input type="range" id="cut" min="2" max="98" value="42" aria-label="Move the wall between the floor plan before and after">
+      <input type="range" id="cut" min="2" max="98" value="42" aria-label="Move the wall between the floor plan before and after" data-es="Mover la pared entre el plano de antes y el de después">
       <div class="knife"></div>
     </div>
     <p class="small" style="color:var(--muted);margin-top:16px">{Drag the wall. Room, bed and bath counts are real; the layout is an illustration.|Arrastra la pared. El número de cuartos, camas y baños es real; la distribución es una ilustración.}</p>
@@ -237,10 +251,10 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
 <section class="how" id="process"><div class="wrap">
   <h2>{From walk-through to finished house|De la visita a la casa terminada}</h2>
   <ol>
-    <li><img class="st" loading="lazy" src="{{step-visit}}" width="640" height="480" alt="House exterior before the work"><h3>{Walk-through|Visita}</h3><p>{We look at the property, your priorities and how it will be used.|Revisamos la propiedad, tus prioridades y el uso que tendrá.}</p></li>
+    <li><img class="st" loading="lazy" src="{{step-visit}}" width="640" height="480" alt="House exterior before the work" data-es="Exterior de la casa antes de la obra"><h3>{Walk-through|Visita}</h3><p>{We look at the property, your priorities and how it will be used.|Revisamos la propiedad, tus prioridades y el uso que tendrá.}</p></li>
     <li><svg class="st" viewBox="280 -10 520 440" aria-hidden="true">%AFTER%</svg><h3>{Scope|Alcance}</h3><p>{We define the work, the key decisions and the sequence before anything is built.|Definimos el trabajo, las decisiones clave y la secuencia antes de construir.}</p></li>
-    <li><img class="st" loading="lazy" src="{{step-build}}" width="640" height="480" alt="Walls opened to the framing during the work"><h3>{Build|Obra}</h3><p>{The renovation moves forward on that plan, from carpentry to paint.|La renovación avanza según ese plan, de la carpintería a la pintura.}</p></li>
-    <li><img class="st" loading="lazy" src="{{step-finish}}" width="640" height="480" alt="Finished staircase and wood floor"><h3>{Finish|Entrega}</h3><p>{We review the work with you and get the property ready for what comes next.|Revisamos el trabajo contigo y dejamos la propiedad lista para lo que sigue.}</p></li>
+    <li><img class="st" loading="lazy" src="{{step-build}}" width="640" height="480" alt="Walls opened to the framing during the work" data-es="Paredes abiertas hasta la estructura durante la obra"><h3>{Build|Obra}</h3><p>{The renovation moves forward on that plan, from carpentry to paint.|La renovación avanza según ese plan, de la carpintería a la pintura.}</p></li>
+    <li><img class="st" loading="lazy" src="{{step-finish}}" width="640" height="480" alt="Finished staircase and wood floor" data-es="Escalera y piso de madera terminados"><h3>{Finish|Entrega}</h3><p>{We review the work with you and get the property ready for what comes next.|Revisamos el trabajo contigo y dejamos la propiedad lista para lo que sigue.}</p></li>
   </ol>
 </div></section>
 
@@ -274,31 +288,41 @@ form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:ins
     <div class="field"><label for="f3">{What do you need?|¿Qué necesitas?}</label><textarea id="f3" name="need" rows="2" required aria-describedby="e3"></textarea><span class="err" id="e3"></span></div>
     <button class="btn" type="submit">{Open my email with this message|Abrir mi correo con este mensaje}</button>
     <p class="status" role="status"></p>
+    <button class="copy" type="button" id="copy" hidden>{Copy the message|Copiar el mensaje}</button>
     <small>{This page does not store your details.|Esta página no guarda tus datos.}</small>
   </form>
   <footer class="site">
     <address><strong>IQ Home Renovations</strong><br>Atlanta, GA<br><mark class="ph">{[ADDRESS, IF PUBLIC]|[DIRECCIÓN, SI ES PÚBLICA]}</mark></address>
     <div><a class="tap" href="tel:+16783737491">(678) 373-7491</a><br><a class="tap" href="mailto:iq.home.r@gmail.com">iq.home.r@gmail.com</a></div>
     <div><a class="tap" href="https://www.instagram.com/iqhome.r">Instagram</a><br><a class="tap" href="https://www.google.com/maps/search/?api=1&amp;query=Atlanta%2C+GA">{Map of Atlanta|Mapa de Atlanta}</a></div>
-    <div><strong>{Hours|Horario}</strong><br><mark class="ph">{[OPENING HOURS]|[HORARIO]}</mark><p class="small" style="margin-top:10px">IQ Home Renovations Group LLC</p></div>
+    <div><strong>{Hours|Horario}</strong><br><mark class="ph">{[OPENING HOURS]|[HORARIO]}</mark><p class="small" style="margin-top:10px">IQ Home Renovations Group LLC<br><a href="privacy.html">{Privacy|Privacidad}</a></p></div>
   </footer>
 </div></section>
 </main>
 
-<div class="bar"><a class="btn" href="tel:+16783737491">{Call (678) 373-7491|Llamar al (678) 373-7491}</a></div>
+<section class="bar" aria-label="Call" data-es="Llamar"><a class="btn" href="tel:+16783737491">{Call (678) 373-7491|Llamar al (678) 373-7491}</a></section>
 
 <script>
 const root=document.documentElement,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const T={
- en:{title:document.title,name:'Enter your name.',phone:'Enter a phone number with at least 10 digits.',need:'Tell us what you need.',subject:'Renovation request from ',sent:'Your email app should open with the message ready. Press send there. If nothing opened, write to iq.home.r@gmail.com.'},
- es:{title:'Renovación de casas en Atlanta, GA | IQ Home Renovations',name:'Escribe tu nombre.',phone:'Escribe un teléfono de al menos 10 dígitos.',need:'Cuéntanos qué necesitas.',subject:'Solicitud de renovación de ',sent:'Tu correo debería abrirse con el mensaje listo. Pulsa enviar allí. Si no se abrió, escribe a iq.home.r@gmail.com.'}};
+ en:{title:document.title,name:'Enter your name.',phone:'Enter a phone number with at least 10 digits.',need:'Tell us what you need.',subject:'Renovation request from ',sent:'Your email app should open with the message ready. Press send there. If nothing opened, copy the message and send it to iq.home.r@gmail.com.',copied:'Message copied. Paste it in an email to iq.home.r@gmail.com.',nocopy:'Your browser blocked copying. Write to iq.home.r@gmail.com or call (678) 373-7491.'},
+ es:{title:'Renovación de casas en Atlanta, GA | IQ Home Renovations',name:'Escribe tu nombre.',phone:'Escribe un teléfono de al menos 10 dígitos.',need:'Cuéntanos qué necesitas.',subject:'Solicitud de renovación de ',sent:'Tu correo debería abrirse con el mensaje listo. Pulsa enviar allí. Si no se abrió, copia el mensaje y envíalo a iq.home.r@gmail.com.',copied:'Mensaje copiado. Pégalo en un correo a iq.home.r@gmail.com.',nocopy:'Tu navegador no permitió copiar. Escribe a iq.home.r@gmail.com o llama al (678) 373-7491.'}};
 const form=$('#form'),fields=$$('input,textarea',form),status=$('.status',form);
-const setLang=l=>{root.lang=l;document.title=T[l].title;status.textContent='';fields.forEach(f=>{if(f.getAttribute('aria-invalid')==='true')check(f)})};
+const named=$$('[data-es]').map(e=>{const a=e.tagName==='IMG'?'alt':'aria-label';return{e,a,en:e.getAttribute(a),es:e.dataset.es}});
+const setLang=l=>{root.lang=l;named.forEach(n=>n.e.setAttribute(n.a,n[l]));$('#copy').hidden=true;document.title=T[l].title;status.textContent='';fields.forEach(f=>{if(f.getAttribute('aria-invalid')==='true')check(f)})};
 const good=f=>f.name==='phone'?f.value.replace(/\D/g,'').length>=10:f.value.trim()!=='';
 function check(f){const ok=good(f);f.setAttribute('aria-invalid',String(!ok));$('#'+f.getAttribute('aria-describedby')).textContent=ok?'':T[root.lang][f.name];return ok}
 let saved;try{saved=localStorage.getItem('lang')}catch{}
-if((saved||navigator.language||'').startsWith('es'))setLang('es');
-$('#lang').addEventListener('click',()=>{const l=root.lang==='en'?'es':'en';setLang(l);try{localStorage.setItem('lang',l)}catch{}});
+const asked=new URLSearchParams(location.search).get('lang');
+if((asked||saved||navigator.language||'').startsWith('es'))setLang('es');
+$('#lang').addEventListener('click',()=>{const l=root.lang==='en'?'es':'en';setLang(l);try{localStorage.setItem('lang',l)}catch{}
+ history.replaceState(null,'',(l==='es'?'?lang=es':location.pathname)+location.hash)});
+const top_=$('.top'),menu=$('#menu'),openMenu=o=>{top_.classList.toggle('open',o);menu.setAttribute('aria-expanded',String(o))};
+menu.addEventListener('click',()=>openMenu(!top_.classList.contains('open')));
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>openMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&top_.classList.contains('open')){openMenu(false);menu.focus()}});
+document.addEventListener('click',e=>{if(!top_.contains(e.target))openMenu(false)});
+top_.addEventListener('focusout',e=>{if(e.relatedTarget&&!top_.contains(e.relatedTarget))openMenu(false)});
 const cut=$('#cut'),stage=$('#stage');
 const setCut=()=>stage.style.setProperty('--p',cut.value+'%');cut.addEventListener('input',setCut);setCut();
 const rooms=$$('.rm');
@@ -307,7 +331,8 @@ rooms.forEach(r=>{r.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&
 $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const t=a.dataset.topic.split('|')[root.lang==='es'?1:0]+': ',f=form.need;const mine=$$('[data-topic]').flatMap(x=>x.dataset.topic.split('|').map(s=>s+': '));if(!f.value||mine.includes(f.value))f.value=t}));
 fields.forEach(f=>f.addEventListener('input',()=>{if(f.getAttribute('aria-invalid')==='true')check(f)}));
 form.addEventListener('submit',e=>{e.preventDefault();const bad=fields.filter(f=>!check(f));if(bad.length){status.textContent='';bad[0].focus();return}
- const t=T[root.lang];location.href='mailto:iq.home.r@gmail.com?subject='+encodeURIComponent(t.subject+form.elements.name.value)+'&body='+encodeURIComponent(form.need.value+'\n\n'+form.elements.name.value+'\n'+form.phone.value);status.textContent=t.sent});
+ const t=T[root.lang];location.href='mailto:iq.home.r@gmail.com?subject='+encodeURIComponent(t.subject+form.elements.name.value)+'&body='+encodeURIComponent(form.need.value+'\n\n'+form.elements.name.value+'\n'+form.phone.value);status.textContent=t.sent;$('#copy').hidden=false});
+$('#copy').addEventListener('click',async()=>{const t=T[root.lang];try{await navigator.clipboard.writeText([form.need.value,form.elements.name.value,form.phone.value].join('\n'));status.textContent=t.copied}catch{status.textContent=t.nocopy}});
 </script>
 </body>
 </html>

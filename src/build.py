@@ -1,10 +1,31 @@
-"""Builds ../index.html (one self-contained file) from index.src.html.
-{English|Español} becomes a pair of language spans; {{name}} becomes an embedded file."""
-import base64, math, pathlib, random, re
+"""Builds ../index.html, ../privacy.html, ../404.html, ../assets/ and ../sitemap.xml.
+{English|Español} becomes a pair of language spans; {{name}} becomes the address of a file in assets/."""
+import base64, datetime, hashlib, math, pathlib, random, re, shutil
 import plan
+
+# Public address. Change it here when the site moves to its own domain.
+SITE = "https://asanchezc234.github.io/plan_Real_Estate/"
+
 here = pathlib.Path(__file__).parent
 s = (here / "index.src.html").read_text(encoding="utf-8")
-uri = lambda p, m: f"data:{m};base64," + base64.b64encode(p.read_bytes()).decode()
+assets = here.parent / "assets"
+shutil.rmtree(assets, ignore_errors=True)
+assets.mkdir()
+
+def asset(p):
+    shutil.copyfile(p, assets / p.name)
+    return "assets/" + p.name
+
+def both(html):
+    """{English|Español} becomes one span per language."""
+    return re.sub(r"(?<!\{)\{([^{}|]+)\|([^{}|]+)\}(?!\})", r'<span class="en" lang="en">\1</span><span class="es" lang="es">\2</span>', html)
+
+def secure(html):
+    """Lets the browser run only this page's own script, fonts and pictures."""
+    code = re.search(r"<script>(.*?)</script>", html, re.S)[1]
+    key = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
+    return html.replace("%SECURITY%", f"""<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{key}'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">""")
 
 def tree(x, y, size, seed):
     """Fine-line tree, the way it is drawn on an architect's section."""
@@ -25,11 +46,32 @@ for k, v in topics.items():
     s = s.replace("{{" + k + "}}", v)
 head, body = s.split("<body>")
 main, script = body.rsplit("<script>", 1)
-main = re.sub(r"(?<!\{)\{([^{}|]+)\|([^{}|]+)\}(?!\})", r'<span class="en" lang="en">\1</span><span class="es" lang="es">\2</span>', main)
+main = both(main)
 s = head + "<body>" + main + "<script>" + script
-s = s.replace("{{font}}", uri(here / "mona-sans-latin.woff2", "font/woff2"))
+s = s.replace("{{font}}", asset(here / "mona-sans.woff2"))
 for p in (here / "img").glob("*.webp"):
-    s = s.replace("{{" + p.stem + "}}", uri(p, "image/webp"))
+    if "{{" + p.stem + "}}" in s:
+        s = s.replace("{{" + p.stem + "}}", asset(p))
+s = s.replace("%SITE%", SITE)
 assert "{{" not in s, "unresolved placeholder"
-(here.parent / "index.html").write_text(s, encoding="utf-8")
+(here.parent / "index.html").write_text(secure(s), encoding="utf-8")
+
+style = re.search(r"<style>.*?</style>", s, re.S)[0]
+layout = (here / "page.html").read_text(encoding="utf-8")
+home = "/" + SITE.split("/", 3)[3]  # 404.html is served from any address, so its links start at the root
+for name, title, meta in [
+    ("privacy", "Privacy", f'<meta name="description" content="How the IQ Home Renovations website treats your information.">\n<link rel="canonical" href="{SITE}privacy.html">'),
+    ("404", "Page not found", '<meta name="robots" content="noindex">'),
+]:
+    content = (here / f"{name}.html").read_text(encoding="utf-8")
+    page = both(layout.replace("%CONTENT%", content).replace("%TITLE%", title).replace("%META%", meta))
+    page = page.replace("%STYLE%", style.replace("url(assets/", "url(%HOME%assets/")).replace("%HOME%", home)
+    (here.parent / f"{name}.html").write_text(secure(page), encoding="utf-8")
+
+(here.parent / "sitemap.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{SITE}</loc><lastmod>{datetime.date.today()}</lastmod></url>
+  <url><loc>{SITE}privacy.html</loc></url>
+</urlset>
+''', encoding="utf-8")
 print(len(s) // 1024, "KB")

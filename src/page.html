@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+%SECURITY%
+<title>%TITLE% | IQ Home Renovations</title>
+%META%
+<meta name="theme-color" content="#141b47">
+<link rel="icon" href="%HOME%assets/mark.webp">
+%STYLE%
+</head>
+<body>
+<a class="skip" href="#main">{Skip to content|Ir al contenido}</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="%HOME%" aria-label="IQ Home Renovations"><img src="%HOME%assets/mark.webp" width="46" height="36" alt=""><span>IQ Home<br>Renovations</span></a>
+  <div class="top-r"><button class="lang" type="button" id="lang"><span class="en" lang="es">Español</span><span class="es" lang="en">English</span></button><a class="tel tap" href="tel:+16783737491">(678) 373-7491</a></div>
+</div></header>
+<main id="main">
+%CONTENT%</main>
+<script>
+const root=document.documentElement;let saved;try{saved=localStorage.getItem('lang')}catch{}
+if((saved||navigator.language||'').startsWith('es'))root.lang='es';
+document.getElementById('lang').addEventListener('click',()=>{root.lang=root.lang==='en'?'es':'en';try{localStorage.setItem('lang',root.lang)}catch{}});
+</script>
+</body>
+</html>

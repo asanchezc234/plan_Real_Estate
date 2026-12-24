@@ -1,9 +1,27 @@
 # IQ Home Renovations: página web
 
-- `index.html`: la página completa en un solo archivo. Es lo que se publica.
-- `og.jpg`: imagen que se ve al compartir el enlace. Se publica junto a `index.html`.
-- `src/`: textos, estilos, fotos, fuente y el dibujo del plano (`plan.py`). Edita `src/index.src.html` y ejecuta `python3 src/build.py` para regenerar `index.html`.
+- `index.html`: la página. `privacy.html`: privacidad. `404.html`: la que sale cuando un enlace no existe.
+- `assets/`: fotos y fuente. `sitemap.xml`: direcciones para Google. `og.jpg`: imagen al compartir el enlace.
+- `src/`: textos, estilos, fotos, fuente y el dibujo del plano (`plan.py`).
+
+Todo menos `og.jpg` se genera: edita `src/` y ejecuta `python3 src/build.py`. La dirección pública está en `SITE`, al inicio de `src/build.py`.
 
 En los textos, `{English|Español}` contiene las dos versiones. Los datos por confirmar están entre corchetes y resaltados en amarillo.
+
+## Qué usa la página
+
+Páginas estáticas en GitHub Pages. Sin plugins, base de datos, cookies, analítica ni servicios de terceros. El formulario abre el correo del visitante.
+
+## Revisión
+
+- Cada mes: abrir la página en un teléfono, llamar, enviar el formulario y probar los enlaces.
+- Cada tres meses: medir en https://pagespeed.web.dev y revisar quién tiene acceso a la cuenta de GitHub.
+- Cada año: teléfono, correo, fotos y página de privacidad al día.
+
+## Si algo falla
+
+1. Mirar https://www.githubstatus.com por si el problema es de GitHub.
+2. Si falló un cambio reciente, deshacerlo: `git revert <commit>` y `git push`. Todas las versiones quedan en el historial.
+3. Si alguien entró a la cuenta: cambiar la contraseña, cerrar las sesiones abiertas y revisar los últimos commits.
 
 Fuente: Mona Sans (SIL Open Font License).

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ulCmQCVu7cQxuY7zi1o7bbVoQMfPbw1dxW9NTMtQIqc='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Privacy | IQ Home Renovations</title>
+<meta name="description" content="How the IQ Home Renovations website treats your information.">
+<link rel="canonical" href="https://asanchezc234.github.io/plan_Real_Estate/privacy.html">
+<meta name="theme-color" content="#141b47">
+<link rel="icon" href="/plan_Real_Estate/assets/mark.webp">
+<style>
+@font-face{font-family:"Mona Sans";src:url(/plan_Real_Estate/assets/mona-sans.woff2) format("woff2");font-weight:300 600;font-display:swap}
+/* Rebrand here */
+:root{
+  --paper:#fcfdfd; --sky:#e6eff0; --mist:#f1f5f6; --line:#cdd8dc;
+  --ink:#141b47; --text:#38415f; --muted:#59637d;
+  --navy:#141b47; --navy-2:#232b62; --on-navy:#eef3f7; --on-navy-soft:#b3bddb; --navy-line:#3b447c;
+  --sea:#12696b; --on-sea-soft:#cfe6e4;
+  --accent:#2bc8b1; --accent-hover:#5cdccb;
+  --font:"Mona Sans",system-ui,sans-serif;
+  /* 16px base, 1.25 ratio */
+  --t-1:.8125rem; --t0:1rem; --t1:1.25rem; --t2:1.563rem; --t3:1.953rem; --t4:2.441rem; --t5:3.052rem; --t6:3.815rem;
+  --w:125vw; --top:8px; /* size and offset of the house drawing: its ground line sits at 65% of its width */
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding:72px 0 84px}
+body{margin:0;background:var(--paper);color:var(--text);font:400 var(--t0)/1.55 var(--font);padding-bottom:65px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,address{margin:0} ul,ol{padding:0;list-style:none} address{font-style:normal}
+img,svg{display:block} h1,h2,h3{color:var(--ink);text-wrap:balance}
+h1{font-size:var(--t4);font-weight:300;line-height:1.06;letter-spacing:-.035em} h1 b{display:block;font-weight:600}
+h2{font-size:var(--t3);font-weight:400;line-height:1.12;letter-spacing:-.028em}
+h3{font-size:var(--t0);font-weight:600;line-height:1.35}
+p{max-width:62ch;text-wrap:pretty} a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)} a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px} .dark :focus-visible{outline-color:var(--accent)}
+.wrap{width:100%;max-width:1320px;margin-inline:auto;padding-inline:20px}
+.tap{display:inline-flex;align-items:center;min-height:44px} .small{font-size:var(--t-1);line-height:1.5}
+.skip{position:absolute;left:16px;top:-100px;background:var(--navy);color:var(--on-navy);padding:12px 16px;z-index:9} .skip:focus{top:8px}
+html[lang=en] .es,html[lang=es] .en{display:none}
+.ph{background:#fff0bd;color:#4a3800;border-bottom:1px solid #d9ab1e;padding:.08em .35em;font-size:.9em;font-weight:500;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:3px;background:var(--accent);color:var(--navy);font:600 var(--t0)/1.2 var(--font);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .18s ease-out} .btn:hover{background:var(--accent-hover)}
+
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--ink);font-size:.9375rem;font-weight:600;line-height:1.15;letter-spacing:-.01em} .logo img{width:46px;height:36px;mix-blend-mode:multiply} .logo span{display:none}
+.top nav{display:none} .top.open nav{display:block;position:absolute;inset:100% 0 auto;background:var(--paper);border-block:1px solid var(--line);padding:6px 20px 10px} .top.open nav a{display:flex;min-height:48px;color:var(--ink);font-weight:500;text-decoration:none} .top.open nav li+li{border-top:1px solid var(--line)}
+.menu{width:44px;height:44px;margin-right:-11px;padding:0;border:0;cursor:pointer;background:linear-gradient(var(--ink),var(--ink)) 50% 17px/22px 1.6px no-repeat,linear-gradient(var(--ink),var(--ink)) 50% 26px/22px 1.6px no-repeat}
+ .top-r{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.lang{min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--muted);font:500 .9375rem/1 var(--font);cursor:pointer} .lang:hover{color:var(--ink)} .tel{font-weight:600;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Hero: sky, ground line, earth */
+.hero{background:var(--sky);overflow:hidden}
+.hero-copy{display:grid;gap:18px;justify-items:start;padding-block:32px 0}
+.hero-copy>p{color:var(--text);max-width:44ch} .acts{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;color:var(--ink);font-weight:500}
+.section{position:relative;padding-top:var(--top)}
+.earth{position:absolute;inset:calc(var(--top) + var(--w)*.65) -100vw 0;background:var(--navy);border-top:2px solid var(--ink)}
+.earth::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(135deg,var(--navy-line) 0 1px,transparent 1px 7px)}
+.house{position:relative;width:var(--w);height:auto;margin-left:-9vw;overflow:visible}
+.house .ln{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round} .house .tr{stroke:#5d7f86;stroke-width:.9}
+.house .solid{fill:var(--ink)} .house .conc{fill:#48528c} .house .glass{fill:var(--sky);stroke:var(--ink);stroke-width:1}
+.house text{font:500 12px var(--font);fill:var(--muted)} .house .lo{fill:var(--on-navy-soft)}
+.rm{cursor:pointer;outline:none} .rm image{transition:opacity .25s ease-out} .rm .o{fill:none;stroke:var(--accent);stroke-width:3;opacity:0;transition:opacity .2s ease-out}
+.rm[aria-pressed=true] .o{opacity:1} .rm:focus-visible .o{opacity:1;stroke-width:6}
+.under{position:relative;color:var(--on-navy);padding-block:4px 28px;display:grid;gap:16px}
+.cap[hidden]{display:none} .cap strong{display:block;font-weight:600} .cap{color:var(--on-navy-soft)} .cap strong,.cap a{color:var(--on-navy)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;border-top:1px solid var(--navy-line);padding-top:16px} .facts dt{font-size:var(--t-1);color:var(--on-navy-soft)} .facts dd{line-height:1.4}
+@media(prefers-reduced-motion:no-preference){.rm image{animation:up .3s ease-out backwards}.rm:nth-of-type(2) image{animation-delay:.12s}.rm:nth-of-type(3) image{animation-delay:.2s}.rm:nth-of-type(4) image{animation-delay:.32s}@keyframes up{from{opacity:0}}}
+
+/* Plan */
+.plan{padding-block:56px 52px}
+.plan .wrap{display:grid;gap:24px} .plan-copy{display:grid;gap:14px;align-content:start;justify-items:start}
+.nums{display:flex;gap:28px;color:var(--ink)} .nums b{display:block;font-size:var(--t4);font-weight:300;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums} .nums span{font-size:var(--t-1);color:var(--muted)}
+.stage{position:relative;--p:42%;margin-inline:-12px;touch-action:pan-y}
+.stage svg{width:100%;height:auto} .stage .a{position:absolute;inset:0;background:var(--paper);clip-path:inset(0 0 0 var(--p))}
+.w{fill:none;stroke:var(--ink)} .d,.f{fill:none;stroke:#7f8ba6;stroke-width:1.3} .d{stroke:#9aa6bc} .g{stroke:var(--paper);stroke-width:7;fill:none} .gl{stroke:var(--ink);stroke-width:1.4;fill:none} .new{fill:#d9f0ec}
+.stage text{font:500 15px var(--font);fill:var(--muted)} .stage .n{font-size:34px;font-weight:300;fill:var(--ink);text-anchor:middle} .stage .t{text-anchor:middle}
+.knife{position:absolute;top:-10px;bottom:-10px;left:var(--p);width:2px;margin-left:-1px;background:var(--sea);pointer-events:none}
+.knife::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--sea) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17 16-6 6 6 6M27 16l6 6-6 6'/%3E%3C/svg%3E")}
+#cut{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:ew-resize;touch-action:pan-y} #cut:focus-visible~.knife::after{outline:2px solid var(--ink);outline-offset:3px}
+.sides{display:flex;justify-content:space-between;color:var(--ink);font-weight:600;font-size:.9375rem;padding-bottom:14px}
+
+/* Uses: four photographs on a field of the logo's teal */
+.uses{background:var(--sea);padding-block:44px} .uses h2{color:#fff} .uses .head{display:grid;gap:8px;padding-bottom:24px} .uses .head p{color:var(--on-sea-soft)}
+.panels{display:grid;gap:2px} .panel:first-child img{filter:contrast(1.18) saturate(1.15)} .panel:nth-child(3) img{object-position:50% 12%} .panel:nth-child(4) img{object-position:50% 40%}
+.panel{position:relative;isolation:isolate;overflow:hidden;min-height:228px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;text-decoration:none}
+.panel img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .3s ease-out}
+.panel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(11,17,50,.94) 0,rgba(11,17,50,.82) 34%,rgba(11,17,50,0) 72%)}
+.panel h3{color:#fff;font-size:var(--t2);font-weight:400;letter-spacing:-.02em;line-height:1.15} .panel p{margin-top:6px;font-size:.9375rem;line-height:1.45;color:#e3e9f3} .panel .go{margin-top:10px;font-weight:600;font-size:.9375rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+
+.how{padding-block:52px} .how .wrap{display:grid;gap:26px} .how ol{counter-reset:n;display:grid}
+.how li{counter-increment:n;position:relative;padding:0 0 20px 36px} .how li::before{content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border:1px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:.75rem;font-weight:600;line-height:20px;text-align:center;z-index:1}
+.how li:not(:last-child)::after{content:"";position:absolute;left:11px;top:22px;bottom:0;width:1px;background:var(--ink)} .how li:last-child{padding-bottom:0} .how li p{font-size:.9375rem;color:var(--muted)} .how .st{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-bottom:14px} .how svg.st{background:var(--sky);padding:16px}
+
+.ask{background:var(--mist);border-top:1px solid var(--line);padding-block:48px} .ask .wrap{display:grid;gap:40px}
+.side{display:grid;gap:28px;align-content:start} .side h2{font-size:var(--t2)} .side>div{display:grid;gap:10px} blockquote{border-top:1px solid var(--line);padding-top:12px} blockquote footer{font-size:var(--t-1);color:var(--muted);margin-top:4px}
+.faq h2{margin-bottom:14px} details{border-top:1px solid var(--line)} details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:52px;padding-block:10px;cursor:pointer;color:var(--ink);font-weight:500;list-style:none} summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;background:linear-gradient(var(--ink),var(--ink)) center/100% 1.4px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.4px 100% no-repeat;transition:transform .2s ease-out} details[open] summary::after{background:linear-gradient(var(--ink),var(--ink)) center/100% 1.4px no-repeat} details p{padding-bottom:16px;font-size:.9375rem}
+
+.final{background:var(--navy);color:var(--on-navy-soft);padding-block:48px 28px} .final h2{color:var(--on-navy);font-weight:300;font-size:var(--t4)} .final .wrap{display:grid;gap:32px}
+.final-copy{display:grid;gap:16px;align-content:start;justify-items:start}
+.home{display:none;width:100%;max-width:520px;height:auto;fill:none;stroke:#6f7bb3;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+form{display:grid;gap:14px;align-content:start} form h3{color:var(--on-navy)} .field{display:grid;gap:2px} label{font-size:var(--t-1);font-weight:500;color:var(--on-navy-soft)}
+input:not([type=range]),textarea{width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid #7d88b8;border-radius:0;background:none;color:var(--on-navy);font:400 var(--t0)/1.4 var(--font);transition:border-color .2s ease-out} textarea{resize:vertical} input:focus,textarea:focus{border-color:var(--accent)}
+.field [aria-invalid=true]{border-color:#ffb4a8} .err{color:#ffb4a8;font-size:var(--t-1)} .err:empty,.status:empty{display:none} .status{color:var(--on-navy)}
+.copy{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--on-navy);font:500 var(--t0)/1.4 var(--font);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer} .copy[hidden]{display:none}
+form .btn{justify-self:start;background:none;color:var(--on-navy);box-shadow:inset 0 0 0 1px #8d98c6} form .btn:hover{background:var(--navy-2)}
+.page{padding-block:56px 72px} .page .wrap{display:grid;gap:16px;justify-items:start} .page h2{font-size:var(--t1);font-weight:600;letter-spacing:-.01em;margin-top:14px} .page .btn{margin-top:14px} .page .acts .btn{margin:0}
+.site{border-top:1px solid var(--navy-line);padding-top:22px;display:grid;gap:14px;font-size:.9375rem} .site strong{color:var(--on-navy);font-weight:600} .site a{color:var(--on-navy)}
+.bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))} .bar .btn{width:100%}
+
+@media(max-width:340px){form .btn{padding-inline:18px}}
+@media(max-width:359px){.top .tel{display:none}}
+@media(max-width:1039px){.stage .t{font-size:26px}.stage .n{font-size:44px}}
+@media(min-width:480px){.logo span{display:block}.panels{grid-template-columns:1fr 1fr}.panel{min-height:300px}}
+@media(min-width:640px) and (max-width:1039px){:root{--w:min(104vw,880px)}.house{margin-inline:auto;left:20px}.hero-copy{justify-items:start}}
+@media(min-width:1040px){
+  :root{--w:min(56vw,800px);--top:60px}
+  html{scroll-padding-bottom:0} body{padding-bottom:0} .bar,.menu{display:none} .wrap{padding-inline:28px} h1{font-size:clamp(2.65rem,3.7vw,3.3rem)} h2{font-size:var(--t4)}
+  .top .wrap{min-height:64px} .top nav,.top.open nav{display:block;position:static;padding:0;border:0} .top nav ul{display:flex;gap:30px} .top nav a,.top.open nav a{text-decoration:none;font-size:.9375rem;font-weight:500;color:var(--text)} .top nav a:hover{color:var(--ink)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:calc(var(--top) + var(--w)*.65) auto}
+  .hero-copy{grid-area:1/1;align-content:center;padding:0;width:calc(100% - var(--w) + 64px);gap:20px} .hero-copy>p{font-size:1.0625rem}
+  .section{display:contents} .earth{z-index:0} .house{grid-area:1/1/3/2;justify-self:end;margin:var(--top) -72px 24px 0;z-index:1;align-self:start}
+  .under{grid-area:2/1;z-index:1;width:calc(100% - var(--w) + 40px);padding-block:30px 24px;align-content:start;justify-self:start}
+  .plan{padding-block:72px 64px} .plan .wrap{grid-template-columns:320px minmax(0,1fr);gap:56px;align-items:center} .stage{margin:0}
+  .uses{padding-block:56px 0} .uses .head{grid-template-columns:1fr 1fr;align-items:end;gap:56px;padding-bottom:28px}
+  .panels{display:flex;height:440px} .panel{flex:1 1 0;min-height:0;padding:26px 24px;transition:flex-grow .3s ease-out} .panel>div{width:min(100%,300px)} .panel p:first-of-type{min-height:4.35em} .panel:hover,.panel:focus-visible{flex-grow:1.45} .panel:focus-visible{outline-offset:-4px;outline-color:#fff}
+  .panel:first-child{padding-left:max(28px,calc((100vw - 1320px)/2 + 28px));flex-grow:1.25} .panel:first-child:hover{flex-grow:1.6}
+  .how{padding-block:64px} .how ol{grid-template-columns:repeat(4,1fr);margin-top:6px} .how li{padding:42px 28px 0 0} .how li:not(:last-child)::after{left:22px;right:0;top:11px;bottom:auto;width:auto;height:1px}
+  .ask{padding-block:64px} .ask .wrap{grid-template-columns:320px minmax(0,1fr);gap:56px} .faq h2{font-size:var(--t3)}
+  .final{padding-block:64px 28px} .home{display:block;align-self:end;margin-bottom:-49px} .final-copy{grid-template-rows:auto auto auto 1fr} .final .wrap{grid-template-columns:1fr 440px;gap:48px 72px} .site{grid-column:1/-1;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+}
+@media(min-width:1240px){:root{--top:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="en" lang="en">Skip to content</span><span class="es" lang="es">Ir al contenido</span></a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/plan_Real_Estate/" aria-label="IQ Home Renovations"><img src="/plan_Real_Estate/assets/mark.webp" width="46" height="36" alt=""><span>IQ Home<br>Renovations</span></a>
+  <div class="top-r"><button class="lang" type="button" id="lang"><span class="en" lang="es">Español</span><span class="es" lang="en">English</span></button><a class="tel tap" href="tel:+16783737491">(678) 373-7491</a></div>
+</div></header>
+<main id="main">
+<section class="page"><div class="wrap">
+  <h1><span class="en" lang="en">Privacy</span><span class="es" lang="es">Privacidad</span></h1>
+  <p><span class="en" lang="en">This website does not use cookies, ads or visitor tracking, and it has no accounts. Last updated December 24, 2026.</span><span class="es" lang="es">Este sitio no usa cookies, anuncios ni rastreo de visitantes, y no tiene cuentas. Última actualización: 24 de diciembre de 2026.</span></p>
+  <h2><span class="en" lang="en">What you write on the page</span><span class="es" lang="es">Lo que escribes en la página</span></h2>
+  <p><span class="en" lang="en">Your name, phone and message stay in the open tab and disappear when you close or reload it. The page does not send them anywhere. Your browser remembers only the language you choose, so the page opens in it next time.</span><span class="es" lang="es">Tu nombre, teléfono y mensaje se quedan en la pestaña abierta y desaparecen al cerrarla o recargarla. La página no los envía a ningún lado. Tu navegador solo recuerda el idioma que eliges, para abrir la página así la próxima vez.</span></p>
+  <h2><span class="en" lang="en">When you email or call us</span><span class="es" lang="es">Cuando nos escribes o llamas</span></h2>
+  <p><span class="en" lang="en">The email button opens your own email app with the message ready. We receive it only after you press send there. Calls go through your phone, like any other call.</span><span class="es" lang="es">El botón de correo abre tu propia aplicación con el mensaje listo. Lo recibimos solo cuando pulsas enviar allí. Las llamadas salen de tu teléfono, como cualquier otra.</span></p>
+  <h2><span class="en" lang="en">Other companies involved</span><span class="es" lang="es">Otras empresas que intervienen</span></h2>
+  <p><span class="en" lang="en">The site is hosted on GitHub Pages, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs visitors' IP addresses for security</a>. Links to Instagram and Google Maps open those services under their own privacy rules.</span><span class="es" lang="es">El sitio está alojado en GitHub Pages, que <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">registra las direcciones IP por seguridad</a>. Los enlaces a Instagram y Google Maps abren esos servicios con sus propias reglas de privacidad.</span></p>
+  <h2><span class="en" lang="en">Questions</span><span class="es" lang="es">Preguntas</span></h2>
+  <p><span class="en" lang="en">Write to</span><span class="es" lang="es">Escribe a</span> <a href="mailto:iq.home.r@gmail.com">iq.home.r@gmail.com</a> <span class="en" lang="en">or call</span><span class="es" lang="es">o llama al</span> <a href="tel:+16783737491">(678) 373-7491</a>. IQ Home Renovations Group LLC, Atlanta, GA.</p>
+  <a class="btn" href="/plan_Real_Estate/"><span class="en" lang="en">Back to the website</span><span class="es" lang="es">Volver al sitio</span></a>
+</div></section>
+</main>
+<script>
+const root=document.documentElement;let saved;try{saved=localStorage.getItem('lang')}catch{}
+if((saved||navigator.language||'').startsWith('es'))root.lang='es';
+document.getElementById('lang').addEventListener('click',()=>{root.lang=root.lang==='en'?'es':'en';try{localStorage.setItem('lang',root.lang)}catch{}});
+</script>
+</body>
+</html>
