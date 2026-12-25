@@ -2,7 +2,7 @@
 import pathlib
 from PIL import Image
 
-INK, WOOD, FINE = "#141b47", "#c9a66b", "#87a7b2"
+INK, WOOD, FINE = "#24292b", "#b98a5a", "#96958d"
 img = pathlib.Path(__file__).parent / "img"
 
 def block(*rects):
@@ -24,9 +24,9 @@ HOUSES = {
            (822, 184, 200, 284, "Bathroom|Baño", "a-bath", "After: bathroom|Después: baño", None, None),
            (1034, 184, 200, 284, "Shower|Ducha", "a-shower", "After: shower|Después: ducha", None, None)],
     draw=lambda tree: ground(570, 660, 600, 600) + line(tree(52, 570, 46, 9), FINE, 1.1)
-        + fill("M90 372 118 330H424V372Z") + fill("M108 372H416V570H108Z", "#2a3157")
-        + line("".join(f"M108 {y}H416" for y in range(388, 570, 16)) + "".join(f"M{x + (y % 32 == 20) * 14} {y - 16}v16" for y in range(404, 570, 16) for x in range(122, 404, 28)), "#48528c", .8)
-        + '<path fill="#eaf3f5" d="M170 420h62v70h-62zM290 420h62v70h-62z"/>' + line("M201 420v70M170 455h62M321 420v70M290 455h62")
+        + fill("M90 372 118 330H424V372Z") + fill("M108 372H416V570H108Z", "#3a4042")
+        + line("".join(f"M108 {y}H416" for y in range(388, 570, 16)) + "".join(f"M{x + (y % 32 == 20) * 14} {y - 16}v16" for y in range(404, 570, 16) for x in range(122, 404, 28)), "#96958d", .8)
+        + '<path fill="#e6e4df" d="M170 420h62v70h-62zM290 420h62v70h-62z"/>' + line("M201 420v70M170 455h62M321 420v70M290 455h62")
         + "".join(f'<path fill="{WOOD}" stroke="{INK}" stroke-width=".8" d="M{x} 480h12v82h-12z"/>' + fill(f"M{x - 9} 562h30v14h-30z", FINE) for x in (428, 810, 1022, 1234))
         + block((428, 172, 12, 308), (810, 184, 12, 296), (1022, 184, 12, 296), (1234, 172, 12, 308), (428, 468, 818, 12))
         + line("M440 172H1234M536 134V172M640 94V172M744 54V172M837 20V172M930 54V172M1034 94V172M1138 134V172", FINE)
