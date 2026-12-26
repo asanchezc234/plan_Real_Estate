@@ -1,7 +1,7 @@
 """Builds ../index.html, ../privacy.html, ../404.html, ../assets/ and ../sitemap.xml.
 {English|Español} becomes a pair of language spans; {{name}} becomes the address of a file in assets/."""
 import base64, datetime, hashlib, math, pathlib, random, re, shutil
-import houses, plan
+import crane, houses, plan
 
 # Public address. Change it here when the site moves to its own domain.
 SITE = "https://asanchezc234.github.io/plan_Real_Estate/"
@@ -47,7 +47,7 @@ def tree(x, y, size, seed):
     return "".join(d)
 
 s = contact(re.sub(r"%HOUSE-(\w)%", lambda m: houses.panel(m[1], tree), s))
-s = s.replace("%TREE%", tree(728, 520, 64, 11)).replace("%TREES%", "".join(tree(x, 300, n, seed) for x, n, seed in [(232, 56, 3), (640, 50, 11), (905, 58, 8), (1180, 50, 21), (1440, 60, 14)])).replace("%TREE2%", tree(468, 209, 27, 5)).replace("%BEFORE%", plan.before()).replace("%AFTER%", plan.after())
+s = s.replace("%TREE%", tree(728, 520, 64, 11)).replace("%TREES%", "".join(tree(x, 300, n, seed) for x, n, seed in [(232, 56, 3), (640, 50, 11), (905, 58, 8), (1180, 50, 21), (1440, 60, 14)])).replace("%CRANE%", crane.section()).replace("%TREE2%", tree(468, 209, 27, 5)).replace("%BEFORE%", plan.before()).replace("%AFTER%", plan.after())
 topics = {"t1": "Property flip|Remodelación para reventa", "t2": "Short-term rental|Alquiler de corta estadía",
           "t3": "Co-living conversion|Conversión a co-living", "t4": "Interior renovation|Renovación interior"}
 for k, v in topics.items():

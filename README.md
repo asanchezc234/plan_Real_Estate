@@ -6,7 +6,7 @@
 
 Todo menos `og.jpg` se genera: edita `src/` y ejecuta `python3 src/build.py`. La dirección pública está en `SITE`, al inicio de `src/build.py`.
 
-Al inicio de ese archivo también está `WHATSAPP` (número confirmado; vacío, la página ofrece solo llamada y correo). Las cinco casas abiertas (dibujo, cuartos, fotos y textos) se definen en `src/houses.py`. `purpose` (para qué era) y `time` (duración de la obra) están vacíos hasta tener el dato confirmado; mientras tanto no se muestran.
+Al inicio de ese archivo también está `WHATSAPP` (número confirmado; vacío, la página ofrece solo llamada y correo). Las cinco casas abiertas (dibujo, cuartos, fotos y textos) se definen en `src/houses.py`. `purpose` (para qué era) y `time` (duración de la obra) están vacíos hasta tener el dato confirmado; mientras tanto no se muestran. La sección de Instagram (la grúa) se define en `src/crane.py`: para agregar un video, una fila en `REELS` y sus dos imágenes en `src/img/`.
 
 En los textos, `{English|Español}` contiene las dos versiones. Los datos por confirmar están entre corchetes y resaltados en amarillo.
 

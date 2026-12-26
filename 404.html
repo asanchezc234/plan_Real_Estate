@@ -199,6 +199,22 @@ form .btn:not(.wa){justify-self:start;background:none;color:var(--ink);box-shado
   .plan{padding-top:56px} .work{padding-top:30px} .trees{height:34vw;max-height:520px} #build{padding-top:40px}
   .how{padding-top:0} .how .wrap{gap:44px} .ask{padding-block:520px 296px} .final{padding-top:0} .site::before{top:-6px} #yours .wl{stroke-width:9} #yours .tr{display:block}
 }
+/* The crane builds a house with the videos. Positions are in drawing units; --k is the size of one unit.
+   Without the script, with reduced motion or on a very short screen the house is simply finished. */
+.reels{position:relative;overflow-x:clip} .reels .head{display:grid;gap:12px;padding-block:18px 0} .pin{display:flex;flex-direction:column}
+.yard{container-type:size;height:min(144vw,760px);position:relative}
+.lift{--k:min(100cqw/390,100cqh/560);--pw:88;--ph:150;--g:7;--x0:84;--y0:219;--gr:540;position:absolute;left:50%;bottom:0;width:calc(390*var(--k));height:calc(560*var(--k));transform:translateX(-50%)}
+.lift::before{content:"";position:absolute;left:-100vw;right:-100vw;top:calc(var(--gr)*var(--k));height:2px;background:var(--ink)}
+.cr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none} .cw{display:none} .cr .sl{stroke:var(--fine);stroke-width:1.2} .cr .cu{stroke:var(--accent);stroke-width:1.7} .cr .cf{fill:var(--accent)} .reels .bk{fill:var(--ink)} .cr .hk{stroke:var(--ink);stroke-width:2}
+.pc{--d:var(--pc);--e:var(--pr);position:absolute;display:block;left:calc((var(--x0) + var(--d)*(var(--pw) + var(--g)))*var(--k));top:calc((var(--y0) + var(--e)*(var(--ph) + var(--g)))*var(--k));width:calc((var(--pw) + 2*var(--g))*var(--k));height:calc((var(--ph) + 2*var(--g))*var(--k));border:calc(var(--g)*var(--k)) solid var(--ink);background:var(--paper);transform-origin:50% -8%}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover} .pc:nth-of-type(-n+2){display:none}
+.pc i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:50%;background:rgba(243,242,238,.92);transition:background .18s ease-out} .pc i::after{content:"";position:absolute;left:11px;top:8px;border:solid transparent;border-width:6px 0 6px 9px;border-left-color:var(--ink)}
+.pc:hover i,.pc:focus-visible i{background:var(--accent)} .pc:hover i::after,.pc:focus-visible i::after{border-left-color:#fff} .pc:focus-visible{outline:3px solid var(--accent);outline-offset:2px;z-index:2}
+.pc.cap3{display:block;left:calc((var(--x0) - 10)*var(--k));top:calc((var(--y0) - 73.2)*var(--k));width:calc(312*var(--k));height:auto;border:0;background:none} .cap3 svg{width:100%;height:auto} .cap3 .sg{fill:var(--accent);transition:fill .18s ease-out} .cap3:hover .sg{fill:var(--accent-hover)} .cap3 .pp{fill:var(--paper)} .cap3 text{font:600 27px var(--font);fill:#fff;text-anchor:middle}
+.reels.go{height:270svh} .go .pin{position:sticky;top:60px;height:calc(100svh - 125px)} .go .yard{flex:1;height:auto;min-height:0} .go .pc{will-change:transform}
+@media(min-width:760px) and (min-aspect-ratio:1/1){.yard{height:48.5vw} .cp{display:none} .cw{display:block} .pc:nth-of-type(n){display:block;--d:var(--c);--e:var(--r)}
+  .lift{--k:min(100cqw/1280,100cqh/620);--pw:100;--ph:178;--g:10;--x0:660;--y0:208;--gr:594;width:calc(1280*var(--k));height:calc(620*var(--k))} .pc.cap3{left:calc((var(--x0) - 34)*var(--k));top:calc((var(--y0) - 122)*var(--k));width:calc(518*var(--k))} .reels.go{height:330svh}}
+@media(min-width:1040px){.reels .head{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:56px;padding-block:26px 0} .go .pin{top:64px;height:calc(100svh - 64px)}}
 @media(min-width:1240px){.how{margin-top:-210px} .how h2{margin-left:744px;max-width:440px} .how .wrap{gap:60px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
