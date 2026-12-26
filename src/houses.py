@@ -35,27 +35,35 @@ HOUSES = {
         + line("M440 172H1234M536 134V172M640 94V172M744 54V172M837 20V172M930 54V172M1034 94V172M1138 134V172", FINE)
         + fill("M402 186 837 18 1272 186V170L837 0 402 170Z"),
     phone=("gable", "posts")),
-"b": dict(h=730, ground=511, title="The green kitchen|La cocina verde", purpose="", time="",
+"b": dict(h=1036, ground=511, title="The green kitchen|La cocina verde", purpose="", time="",
     text="New cabinets and counters in the kitchen. Downstairs, a built-in bench with hooks and shelves: the lower level now works as an entrance, with a place for everything.|Gabinetes y mesones nuevos en la cocina. Abajo, una banca a la medida con ganchos y repisas: el nivel inferior ahora funciona como entrada, con un lugar para cada cosa.",
     rooms=[(550, 158, 693, 353, "The front|La fachada", "b-front", "After: the front|Después: la fachada", None, None),
            (176, 249, 362, 250, "The kitchen|La cocina", "b-kitchen", "After: the same kitchen|Después: la misma cocina", "b-install", "During: cabinets going in|Durante: instalando gabinetes"),
            (562, 392, 400, 268, "The entrance, downstairs|La entrada, abajo", "b-mud", "After: mudroom|Después: la entrada", "b-mud-before", "During: bench and shelf, unpainted|Durante: banca y repisa sin pintar")],
-    draw=lambda tree: ground(511, 730, 164, 1255) + line(tree(76, 511, 40, 5), FINE, 1.1)
+    lower=[(176, 573, 374, 361, "The range wall|La pared de la estufa", "b-range", "After: the range wall|Después: la pared de la estufa"),
+           (562, 734, 194, 200, "The living room|La sala", "b-living", "After: living room|Después: sala"),
+           (768, 734, 194, 200, "Bathroom|Baño", "b-bath", "After: bathroom|Después: baño"),
+           (974, 573, 269, 361, "The stairs|La escalera", "b-stairs", "After: stairs with wood treads|Después: escalera con peldaños de madera")],
+    draw=lambda tree: ground(511, 1012, 164, 1255) + line(tree(76, 511, 40, 5), FINE, 1.1)
         + line("M250 236V249M330 227V249M410 218V249M490 209V249", FINE)
-        + block((164, 240, 12, 271), (164, 499, 398, 12), (538, 200, 12, 311), (550, 380, 12, 292), (962, 380, 12, 292), (550, 380, 424, 12), (550, 660, 424, 12), (970, 380, 26, 131), (1243, 380, 12, 131))
+        + block((164, 240, 12, 271), (164, 499, 398, 12), (538, 200, 12, 311), (550, 380, 12, 292), (962, 380, 12, 292), (550, 380, 424, 12), (550, 660, 424, 12), (970, 380, 26, 131), (1243, 380, 12, 566), (164, 511, 12, 435), (164, 934, 1091, 12), (550, 672, 12, 262), (962, 672, 12, 262), (756, 734, 12, 200))
         + fill("M144 254 550 208V192L144 238Z") + fill("M974 338H1200L1268 382V390H974Z"),
     over=lambda: fill("M550 251 757 176 994 254V238L757 158 550 235Z"),
     phone=("front", "")),
-"c": dict(h=660, ground=557, title="One open room|Una sala abierta", purpose="", time="",
+"c": dict(h=1010, ground=921, title="One open room|Una sala abierta", purpose="", time="",
     text="Opened down to the studs, then closed again around the same fireplace. Living room, kitchen and deck doors now share one space.|Se abrió hasta la estructura y se cerró alrededor de la misma chimenea. La sala, la cocina y las puertas a la terraza ahora comparten un solo espacio.",
     rooms=[(232, 255, 548, 290, "The living room|La sala", "c-open", "After: the same room|Después: la misma sala", "c-gut", "During: opened to the studs|Durante: abierta hasta la estructura"),
            (792, 255, 390, 290, "Fireplace and deck doors|Chimenea y terraza", "c-fire", "After: fireplace and deck doors|Después: chimenea y puertas a la terraza", None, None)],
-    draw=lambda tree: ground(557, 660, 220, 1194) + line(tree(120, 557, 50, 14), FINE, 1.1)
+    lower=[(232, 619, 326, 290, "Bedroom|Cuarto", "c-bed", "After: bedroom|Después: cuarto"),
+           (570, 619, 220, 290, "The kitchen|La cocina", "c-kitchen", "After: kitchen|Después: cocina"),
+           (802, 619, 180, 290, "Hallway|Pasillo", "c-hall", "After: hallway|Después: pasillo"),
+           (994, 619, 188, 290, "Bathroom|Baño", "c-bath", "After: bathroom|Después: baño")],
+    draw=lambda tree: ground(921, 1010, 220, 1194) + line(tree(120, 921, 50, 14), FINE, 1.1)
         + fill("M1010 92H1064V230H1010Z") + fill("M1003 86H1071V94H1003Z")
         + line("M232 243H1182M330 214V243M430 188V243M530 162V243M630 136V243M707 118V243M784 136V243M884 162V243M984 188V243M1084 214V243", FINE)
-        + block((220, 243, 12, 314), (780, 243, 12, 314), (1182, 243, 12, 314), (220, 545, 974, 12))
+        + block((220, 243, 12, 314), (780, 243, 12, 314), (1182, 243, 12, 314), (220, 545, 974, 12), (220, 557, 12, 364), (1182, 557, 12, 364), (220, 909, 974, 12), (558, 619, 12, 290), (790, 619, 12, 290), (982, 619, 12, 290))
         + fill("M190 256 707 122 1224 256V240L707 104 190 240Z")
-        + fill("M1194 533H1330V542H1194ZM1318 542H1326V557H1318Z", WOOD) + line("M1194 478H1330M1194 486H1330M1328 478V533" + "".join(f"M{x} 486V533" for x in range(1206, 1328, 12)), INK, 1),
+        + fill("M1194 533H1330V542H1194ZM1318 542H1326V921H1318Z", WOOD) + line("M1194 478H1330M1194 486H1330M1328 478V533" + "".join(f"M{x} 486V533" for x in range(1206, 1328, 12)), INK, 1),
     phone=("gable", "")),
 "d": dict(h=1010, ground=921, title="The white kitchen|La cocina blanca", purpose="", time="",
     text="White cabinets, black fixtures and plank floors from end to end. The kitchen, the table and the sofa share one long room.|Gabinetes blancos, grifería negra y piso de tablones de lado a lado. La cocina, la mesa y el sofá comparten un solo espacio largo.",
