@@ -1,17 +1,17 @@
-"""The Instagram section: a crane builds a house out of the account's videos. Add a video by adding a row to REELS."""
+"""The crane section: one house shown room by room in short silent clips. Add a room by adding a row to ROOMS."""
 SITE = "https://www.instagram.com/"
-# picture, reel id, label in English and Spanish. In building order: ground floor from the left, then the upper floor from the right.
-# The first two are left out on phones.
-# The page opens with all of them in place except the last two, which the crane sets before the roof.
-REELS = [
-    ("mar22", "DWMNmq5xKbq", "Porch, March 22", "Porche, 22 de marzo"),
-    ("apr22", "DXcDDpGoJ8D", "Porch, April 22", "Porche, 22 de abril"),
-    ("jun16", "DZpjTN6oKGN", "We can, June 16", "We can, 16 de junio"),
-    ("jun19", "DZxnPnOtZ02", "Transforming properties, June 19", "Transforming properties, 19 de junio"),
-    ("jun22", "DZ5U9dUxMJ2", "Designed for modern living, June 22", "Designed for modern living, 22 de junio"),
-    ("jun27", "DaGA6Xax1l1", "Inside the transformation, June 27", "Inside the transformation, 27 de junio"),
-    ("aug13", "Db_zB74xUaK", "Now, we work, August 13", "Now, we work, 13 de agosto"),
-    ("sep02", "DczS6b6RZ4M", "Progress in motion, September 2", "Progress in motion, 2 de septiembre"),
+# clip, name in English and Spanish, whether phones show it. In the order of the visit, which is also the building order:
+# ground floor from the left, then the upper floor from the left. All the clips come from the same house.
+# The page opens with every room in place except the last two, which the crane sets before the roof.
+ROOMS = [
+    ("idea", "The idea", "La idea", 1),
+    ("front", "Front", "Fachada", 1),
+    ("entry", "Stairs", "Escalera", 0),
+    ("kitchen", "Kitchen", "Cocina", 1),
+    ("cabinets", "Cabinets", "Gabinetes", 0),
+    ("bay", "Bay windows", "Ventanales", 1),
+    ("bath", "Bathroom", "Baño", 1),
+    ("porch", "Porch", "Porche", 1),
 ]
 
 def crane(cls, w, h, ground, jib, mast, left, right, rise, slots):
@@ -33,13 +33,19 @@ def slots(x, top, w, h, g, cols):
 def section():
     wide = crane("cw", 1280, 620, 594, 88, (330, 362), 190, 1196, 22, slots(660, 208, 100, 178, 10, 4))
     phone = crane("cp", 390, 560, 540, 106, (18, 42), -20, 384, 14, slots(84, 219, 88, 150, 7, 3))
-    pics = "".join(
-        f'<a class="pc" style="--c:{i if i < 4 else 7 - i};--r:{int(i < 4)};--pc:{i - 2 if i < 5 else 7 - i};--pr:{int(i < 5)}" href="{SITE}reel/{key}/" aria-label="Video: {en}" data-es="Video: {es}">'
-        f'<img class="dr" loading="lazy" src="{{{{line-{pic}}}}}" width="240" height="427" alt=""><img class="ph3" loading="lazy" src="{{{{reel-{pic}}}}}" width="330" height="587" alt=""><i></i></a>'
-        for i, (pic, key, en, es) in enumerate(REELS))
+    pics, small = "", 0
+    for i, (clip, en, es, shown) in enumerate(ROOMS):
+        spot = f"--c:{i % 4};--r:{int(i < 4)}" + (f";--pc:{small % 3};--pr:{int(small < 3)}" if shown else "")
+        small += shown
+        drawing = f'<img class="dr" loading="lazy" src="{{{{line-{clip}}}}}" width="240" height="427" alt="">' if i >= len(ROOMS) - 2 else ""
+        pics += (f'<button type="button" class="pc{"" if shown else " xs"}" style="{spot}" data-clip="{{{{tour-{clip}.mp4}}}}" data-poster="{{{{tour-{clip}-l}}}}" aria-label="Play: {en}" data-es="Ver: {es}">{drawing}'
+                 f'<span class="ph3"><img loading="lazy" src="{{{{tour-{clip}}}}}" width="330" height="587" alt=""><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="300" height="532" data-src="{{{{tour-{clip}-s.mp4}}}}"></video></span>'
+                 f'<b>{{{en}|{es}}}</b></button>')
     return f'''<section class="reels" id="videos"><div class="pin">
-  <div class="wrap head"><h2>{{Every video is a piece.|Cada video es una pieza.}}</h2><p>{{The crane finishes the house with the videos from @iqhome.r. Tap one to watch it on Instagram.|La grúa termina la casa con los videos de @iqhome.r. Toca uno para verlo en Instagram.}}</p></div>
+  <div class="wrap head"><h2>{{One house, room by room.|Una casa, cuarto por cuarto.}}</h2><div><p>{{It starts as an idea on paper and ends on the porch. Tap a room to walk through the whole house.|Empieza como una idea en el papel y termina en el porche. Toca un cuarto para recorrer toda la casa.}}</p><button type="button" class="still" aria-pressed="false">{{Pause the videos|Pausar los videos}}</button></div></div>
   <div class="yard"><div class="lift">{wide}{phone}{pics}
-    <a class="pc cap3" href="{SITE}iqhome.r" aria-label="Open @iqhome.r on Instagram" data-es="Abrir @iqhome.r en Instagram"><svg viewBox="0 0 518 124" aria-hidden="true"><path class="bk" d="M398 8h36v64h-36zM0 104 259 0 518 104V124H0Z"/><path class="sg" d="M142 54H376V116H142Z"/><path class="pp" d="M148 60H214V110H148Z"/><image href="{{{{mark}}}}" x="151" y="62" width="60" height="47"/><text x="294" y="94">@iqhome.r</text></svg></a>
+    <a class="pc cap3" href="{SITE}iqhome.r" aria-label="IQ Home, @iqhome.r on Instagram" data-es="IQ Home, @iqhome.r en Instagram"><svg viewBox="0 0 518 124" aria-hidden="true"><path class="bk" d="M398 8h36v64h-36zM0 104 259 0 518 104V124H0Z"/><image href="{{{{mark-white}}}}" x="208" y="31" width="102" height="80"/><text x="196" y="109" text-anchor="end">IQ Home</text><text x="322" y="109">@iqhome.r</text></svg></a>
   </div></div>
-</div></section>'''
+</div>
+<dialog id="tour" aria-label="House tour" data-es="Recorrido de la casa"><div class="scr"><video muted playsinline preload="none"></video><video muted playsinline preload="none"></video></div><p aria-live="polite"></p><div class="turn"><button type="button" data-go="-1">{{Previous|Anterior}}</button><button type="button" data-go="1">{{Next|Siguiente}}</button><a href="{SITE}iqhome.r">{{More on Instagram|Más en Instagram}}</a></div><button type="button" class="x">{{Close|Cerrar}}</button></dialog>
+</section>'''

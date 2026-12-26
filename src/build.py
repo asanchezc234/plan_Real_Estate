@@ -28,10 +28,10 @@ def contact(html):
     return re.sub(r"\[\[wa:(.*?)\|\|(.*?)\]\]", lambda m: m[1] if WHATSAPP else m[2], html, flags=re.S).replace("%WA%", WHATSAPP)
 
 def secure(html):
-    """Lets the browser run only this page's own script, fonts and pictures."""
+    """Lets the browser run only this page's own script, fonts, pictures and videos."""
     code = re.search(r"<script>(.*?)</script>", html, re.S)[1]
     key = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
-    return html.replace("%SECURITY%", f"""<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{key}'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    return html.replace("%SECURITY%", f"""<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{key}'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">""")
 
 def tree(x, y, size, seed):
@@ -62,6 +62,9 @@ for p in (here / "img").glob("favicon-*"):  # tab and phone icons, linked by nam
 for p in (here / "img").glob("*.webp"):
     if "{{" + p.stem + "}}" in s:
         s = s.replace("{{" + p.stem + "}}", asset(p))
+for p in (here / "img").glob("*.mp4"):
+    if "{{" + p.name + "}}" in s:
+        s = s.replace("{{" + p.name + "}}", asset(p))
 s = s.replace("%SITE%", SITE)
 assert "{{" not in s, "unresolved placeholder"
 (here.parent / "index.html").write_text(secure(s), encoding="utf-8")
