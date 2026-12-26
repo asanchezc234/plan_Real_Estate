@@ -240,9 +240,9 @@ form .btn:not(.wa){justify-self:start;background:none;color:var(--ink);box-shado
 .pc i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:50%;background:rgba(243,242,238,.92);transition:background .18s ease-out} .pc i::after{content:"";position:absolute;left:11px;top:8px;border:solid transparent;border-width:6px 0 6px 9px;border-left-color:var(--ink)}
 .pc:hover i,.pc:focus-visible i{background:var(--accent)} .pc:hover i::after,.pc:focus-visible i::after{border-left-color:#fff} .pc:focus-visible{outline:3px solid var(--accent);outline-offset:2px;z-index:2}
 .pc.cap3{display:block;left:calc((var(--x0) - 10)*var(--k));top:calc((var(--y0) - 73.2)*var(--k));width:calc(312*var(--k));height:auto;border:0;background:none} .cap3 svg{width:100%;height:auto} .cap3 .sg{fill:var(--accent);transition:fill .18s ease-out} .cap3:hover .sg{fill:var(--accent-hover)} .cap3 .pp{fill:var(--paper)} .cap3 text{font:600 27px var(--font);fill:#fff;text-anchor:middle}
-.reels.go{height:270svh} .go .pin{position:sticky;top:60px;height:calc(100svh - 125px)} .go .yard{flex:1;height:auto;min-height:0} .go .pc{will-change:transform}
+.reels.go{height:185svh} .go .pin{position:sticky;top:60px;height:calc(100svh - 125px)} .go .yard{flex:1;height:auto;min-height:0} .go .pc{will-change:transform}
 @media(min-width:760px) and (min-aspect-ratio:1/1){.yard{height:48.5vw} .cp{display:none} .cw{display:block} .pc:nth-of-type(n){display:block;--d:var(--c);--e:var(--r)}
-  .lift{--k:min(100cqw/1280,100cqh/620);--pw:100;--ph:178;--g:10;--x0:660;--y0:208;--gr:594;width:calc(1280*var(--k));height:calc(620*var(--k))} .pc.cap3{left:calc((var(--x0) - 34)*var(--k));top:calc((var(--y0) - 122)*var(--k));width:calc(518*var(--k))} .reels.go{height:330svh}}
+  .lift{--k:min(100cqw/1280,100cqh/620);--pw:100;--ph:178;--g:10;--x0:660;--y0:208;--gr:594;width:calc(1280*var(--k));height:calc(620*var(--k))} .pc.cap3{left:calc((var(--x0) - 34)*var(--k));top:calc((var(--y0) - 122)*var(--k));width:calc(518*var(--k))} .reels.go{height:200svh}}
 @media(min-width:1040px){.reels .head{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:56px;padding-block:26px 0} .go .pin{top:64px;height:calc(100svh - 64px)}}
 @media(min-width:1240px){.how{margin-top:-210px} .how h2{margin-left:744px;max-width:440px} .how .wrap{gap:60px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -480,7 +480,7 @@ let G,hands=calm,due,fits;
 const done={},onward=(k,v)=>{const b=done[k]??0;if(/^[fs]/.test(k)?b>0&&b<1&&v<b+.03:v<b&&b>.25&&b<1){v=Math.min(1,b+.03);due||=requestAnimationFrame(draw)}return done[k]=Math.max(b,v)};
 ['pointerdown','keydown'].forEach(n=>lift.addEventListener(n,()=>hands=true));steps.forEach(b=>b.addEventListener('click',()=>hands=true));
 const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v),mix=(a,b,p)=>a+(b-a)*p;
-// The crane: each video waits on the ground as a drawing, is lifted, carried over and set in its place, where it turns into the real picture.
+// The crane: the house is already up except for the last two videos and the roof. Each of those waits on the ground as a drawing, is lifted, carried over and set in its place, where it turns into the real picture.
 const crew=$('#videos'),load={v:0,x:0,sway:0};
 function measureCrane(box){
  const live=!calm&&innerHeight>=560;crew.classList.toggle('go',live);if(!live)return null;
@@ -489,9 +489,9 @@ function measureCrane(box){
  return{k,pcs,hk:$('.hk',cr),t:b.t-parseFloat(getComputedStyle(pin).top),len:b.h-pin.offsetHeight,jib:wide?88:106,hi:wide?124:134,ground:wide?594:540,x0:wide?178:-16,step:wide?132:118,far:wide?640:330};
 }
 function crane(Y,V){
- const C=G.crane;if(!C)return;const to=done.g=Math.max(done.g??0,clamp((Y+V*.3-C.t)/(C.len*.94+V*.3)));
+ const C=G.crane;if(!C)return;const to=done.g=Math.max(done.g??0,clamp((Y+V*.08-C.t)/(C.len*.94+V*.08)));
  load.v=to-load.v<.0004?to:load.v+(to-load.v)*.16;
- const n=C.pcs.length,q=load.v*n,i=Math.min(n-1,Math.floor(q)),f=q-i,part=(a,b)=>ease(clamp((f-a)/(b-a))),next=part(.8,1);
+ const n=C.pcs.length,q=n-3+load.v*3,i=Math.min(n-1,Math.floor(q)),f=q-i,part=(a,b)=>ease(clamp((f-a)/(b-a))),next=part(.8,1);
  const home=(p,s)=>p.ph?[C.x0-C.step*s,C.ground-p.h]:[(C.far>400?-12:-330)-C.far*s,C.far>400?C.ground-p.h:C.hi];
  const P=C.pcs[i],N=C.pcs[i+1],[hx,hy]=home(P,0),hi=P.ph?C.hi:Math.min(C.hi,P.Y),dn=part(.54,.77),y=dn?mix(hi,P.Y,dn):mix(hy,hi,part(0,.22)),x=mix(hx,P.X,part(.16,.56));
  let tx=x+P.w/2,ty=y;if(f>.77){ty=mix(P.Y,Math.min(C.hi,P.Y),part(.77,.84));if(N){const[ax,ay]=home(N,0);tx=mix(tx,ax+N.w/2,part(.82,.98));ty=f>.9?mix(C.hi,ay,part(.92,1)):ty}}

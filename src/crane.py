@@ -2,6 +2,7 @@
 SITE = "https://www.instagram.com/"
 # picture, reel id, label in English and Spanish. In building order: ground floor from the left, then the upper floor from the right.
 # The first two are left out on phones.
+# The page opens with all of them in place except the last two, which the crane sets before the roof.
 REELS = [
     ("mar22", "DWMNmq5xKbq", "Porch, March 22", "Porche, 22 de marzo"),
     ("apr22", "DXcDDpGoJ8D", "Porch, April 22", "Porche, 22 de abril"),
@@ -37,7 +38,7 @@ def section():
         f'<img class="dr" loading="lazy" src="{{{{line-{pic}}}}}" width="240" height="427" alt=""><img class="ph3" loading="lazy" src="{{{{reel-{pic}}}}}" width="330" height="587" alt=""><i></i></a>'
         for i, (pic, key, en, es) in enumerate(REELS))
     return f'''<section class="reels" id="videos"><div class="pin">
-  <div class="wrap head"><h2>{{Every video is a piece.|Cada video es una pieza.}}</h2><p>{{The crane builds the house with the videos from @iqhome.r. Tap one to watch it on Instagram.|La grúa arma la casa con los videos de @iqhome.r. Toca uno para verlo en Instagram.}}</p></div>
+  <div class="wrap head"><h2>{{Every video is a piece.|Cada video es una pieza.}}</h2><p>{{The crane finishes the house with the videos from @iqhome.r. Tap one to watch it on Instagram.|La grúa termina la casa con los videos de @iqhome.r. Toca uno para verlo en Instagram.}}</p></div>
   <div class="yard"><div class="lift">{wide}{phone}{pics}
     <a class="pc cap3" href="{SITE}iqhome.r" aria-label="Open @iqhome.r on Instagram" data-es="Abrir @iqhome.r en Instagram"><svg viewBox="0 0 518 124" aria-hidden="true"><path class="bk" d="M398 8h36v64h-36zM0 104 259 0 518 104V124H0Z"/><path class="sg" d="M142 54H376V116H142Z"/><path class="pp" d="M148 60H214V110H148Z"/><image href="{{{{mark}}}}" x="151" y="62" width="60" height="47"/><text x="294" y="94">@iqhome.r</text></svg></a>
   </div></div>
