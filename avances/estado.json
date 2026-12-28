@@ -1,0 +1,47 @@
+{
+ "hora": "2026-12-28T17:50:26+00:00",
+ "partes": [
+  {
+   "nombre": "La casa y su calle",
+   "estado": "Aprobada. Preparando los movimientos de cámara",
+   "nota": "La casa principal en una calle de Atlanta, con el centro real al fondo.",
+   "archivo": "img/casa-1798479845.webp",
+   "alt": "Casa negra de dos pisos con base de piedra, porche de madera y techo de cobre, junto a una casa clara",
+   "w": 1600,
+   "h": 900,
+   "hora": "2026-12-28T17:44:05+00:00"
+  },
+  {
+   "nombre": "Atlanta desde el aire",
+   "estado": "Imagen de prueba lista, falta el movimiento",
+   "nota": "Edificios, calles y árboles a partir de datos públicos reales de la ciudad.",
+   "archivo": "img/atlanta-1798478629.webp",
+   "alt": "Vista aérea de Atlanta al atardecer con los edificios del centro",
+   "w": 1600,
+   "h": 900,
+   "hora": "2026-12-28T17:23:49+00:00"
+  },
+  {
+   "nombre": "PadSplit",
+   "estado": "Casa y cuartos modelados, falta la parte interactiva",
+   "nota": "Se podrá girar, abrir y recorrer: 7 habitaciones, 12 camas y 2,5 baños.",
+   "archivo": "img/padsplit-1798479618.webp",
+   "alt": "Casa sin techo vista desde arriba con sus habitaciones amobladas",
+   "w": 1600,
+   "h": 900,
+   "hora": "2026-12-28T17:40:18+00:00"
+  },
+  {
+   "nombre": "La grúa",
+   "estado": "Haciendo las imágenes finales",
+   "nota": "La grúa sube la casa piso por piso, y cada ventana muestra un video real.",
+   "archivo": "img/grua-1798479847.webp",
+   "alt": "Grúa color cobre bajando un piso sobre una casa negra en construcción",
+   "w": 1600,
+   "h": 960,
+   "hora": "2026-12-28T17:44:07+00:00",
+   "hechos": 2,
+   "total": 599
+  }
+ ]
+}
