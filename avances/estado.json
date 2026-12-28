@@ -1,28 +1,30 @@
 {
- "hora": "2026-12-28T18:26:44+00:00",
+ "hora": "2026-12-28T19:38:01+00:00",
  "partes": [
   {
    "nombre": "La página completa, en borrador",
-   "estado": "Borrador para recorrer de principio a fin",
-   "nota": "Mira el orden y los textos. Varias imágenes son de prueba y se cambian por las finales.",
-   "archivo": "img/pagina-1798482240.webp",
+   "estado": "Segundo borrador: una sola calle de principio a fin",
+   "nota": "Las preguntas están dentro de la casa negra y el recorrido termina entrando por su puerta. Faltan los empalmes de cámara y las casas vecinas en 3D.",
+   "archivo": "img/pagina-1798486680.webp",
    "alt": "Primera pantalla del borrador de la página",
    "w": 1440,
    "h": 810,
-   "hora": "2026-12-28T18:24:00+00:00",
+   "hora": "2026-12-28T19:38:00+00:00",
    "enlace": "../loca/",
    "boton": "Abrir el borrador"
   },
   {
    "nombre": "La casa y su calle",
-   "estado": "Movimiento de cámara en prueba, a baja calidad",
-   "nota": "La casa principal en una calle de Atlanta, con el centro real al fondo.",
+   "estado": "Haciendo las imágenes finales",
+   "nota": "La cámara baja hasta la calle y gira por la casa. El video es la prueba en baja calidad.",
    "archivo": "video/casa-1.mp4",
    "alt": "Casa negra de dos pisos con base de piedra, porche de madera y techo de cobre, junto a una casa clara",
    "w": 960,
    "h": 540,
    "hora": "2026-12-28T18:23:31+00:00",
-   "poster": "img/casa-1798479845.webp"
+   "poster": "img/casa-1798485014.webp",
+   "hechos": 30,
+   "total": 217
   },
   {
    "nombre": "Atlanta desde el aire",
@@ -56,7 +58,7 @@
    "w": 1600,
    "h": 960,
    "hora": "2026-12-28T17:44:07+00:00",
-   "hechos": 130,
+   "hechos": 168,
    "total": 772
   }
  ]
