@@ -1,0 +1,65 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>PadSplit</title><style>*{box-sizing:border-box}body{margin:0;font-family:"Mona Sans",system-ui,sans-serif;background:#121516}.ps{position:relative;height:560vh;height:560svh;background:#121516;color:#fff;--cu:#d9793f}
+.ps-stick{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden}
+.ps-poster,.ps-poster img,.ps-cv{position:absolute;inset:0;width:100%;height:100%}
+.ps-poster img{object-fit:cover}
+.ps-cv{display:block;opacity:0;transition:opacity .7s;touch-action:pan-y;cursor:grab;outline-offset:-6px}
+.ps-grab .ps-cv{cursor:grabbing}.ps-ready .ps-cv{opacity:1}
+.ps-stick::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(to top,rgb(12 15 16/.86),rgb(12 15 16/.5) 45%,transparent);pointer-events:none}
+.ps-copy,.ps-dock{position:absolute;z-index:3;left:max(24px,5vw)}
+.ps-copy{bottom:clamp(28px,6vh,64px);max-width:min(30rem,86vw);pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ps-copy h2{margin:0 0 .35em;font-size:clamp(2rem,4.2vw,3.9rem);line-height:1.02;letter-spacing:-.025em;text-wrap:balance;color:#fff}
+.ps-copy h2{transform-origin:0 100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:761px){.ps:has(.ps-dock.on) .ps-copy h2{transform:scale(.56)}}
+.ps-steps{display:grid;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.45}
+.ps-step{grid-area:1/1;margin:0;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);max-width:34ch}
+.ps-step.on{opacity:1;transform:none;transition-delay:.12s}
+.ps-dock{right:max(24px,5vw);left:auto;bottom:clamp(28px,6vh,64px);width:min(34rem,44vw);opacity:0;transform:translateY(20px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.ps-dock.on{opacity:1;transform:none}
+.ps-nums{display:flex;gap:clamp(20px,3vw,44px);margin-bottom:14px}
+.ps-n b{display:block;font-size:clamp(2.6rem,5vw,4.8rem);line-height:.95;letter-spacing:-.04em;font-weight:650;font-variant-numeric:tabular-nums;min-width:1.15ch}
+.ps-n span{font-size:.95rem;color:#d5d9d8}
+.ps-ctl{display:flex;align-items:center;gap:10px}
+.ps-ctl button{min-height:44px;min-width:44px;padding:0 14px;border:1px solid rgb(255 255 255/.34);border-radius:99px;background:rgb(18 21 22/.55);color:#fff;font:inherit;font-size:.95rem;cursor:pointer;transition:background .2s,transform .15s}
+.ps-ctl button:hover{background:rgb(255 255 255/.16)}.ps-ctl button:active{transform:scale(.96)}
+.ps-zoom{display:flex;gap:6px}.ps-zoom button{padding:0;font-size:1.25rem}
+.ps :is(button,a,input,canvas):focus-visible{outline:3px solid var(--cu);outline-offset:3px}.ps .ps-cv:focus-visible{outline-offset:-6px}
+.ps-range{flex:1;min-width:80px;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:ew-resize}
+.ps-range::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:rgb(255 255 255/.45)}.ps-range::-moz-range-track{height:3px;border-radius:3px;background:rgb(255 255 255/.45)}
+.ps-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:34px;margin-top:-15.5px;border-radius:5px;background:var(--cu);box-shadow:0 2px 10px rgb(0 0 0/.4)}.ps-range::-moz-range-thumb{width:14px;height:34px;border:0;border-radius:5px;background:var(--cu)}
+.ps-note{margin:10px 0 0;font-size:.86rem;line-height:1.45;color:#d5d9d8}.ps-note a{color:#fff;text-underline-offset:3px}
+.ps-hint{color:#fff;font-weight:600}
+.ps-labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.ps-labels span{position:absolute;left:0;top:0;will-change:transform;opacity:0;transition:opacity .35s}.ps-labels .on{opacity:1}
+.ps-room b{position:absolute;transform:translate(-50%,-50%) scale(.6);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#94431f;color:#fff;font-size:.95rem;font-weight:650;box-shadow:0 2px 12px rgb(0 0 0/.45);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}.ps-room.on b{transform:translate(-50%,-50%)}
+.ps-room i{position:absolute;top:18px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:.82rem;font-weight:600;color:#fff;text-shadow:0 1px 5px #000,0 0 2px #000}
+.ps-layer{font-size:1rem;font-weight:600;white-space:nowrap;text-shadow:0 1px 8px rgb(0 0 0/.7)}.ps-layer::before{content:"";display:inline-block;width:34px;height:2px;margin:0 10px 4px 0;background:var(--cu)}
+.ps-calm{height:auto}.ps-calm .ps-stick{position:relative}.ps-calm *{transition:none!important}
+.ps-off .ps-cv,.ps-off .ps-ctl,.ps-off .ps-hint{display:none}.ps-off{height:auto}.ps-off .ps-dock{opacity:1;transform:none}
+@media(max-width:760px){
+ .ps{height:480svh}.ps-stick::after{height:62%}
+ .ps-copy{left:20px;right:20px;bottom:32px;max-width:none}.ps-copy h2{font-size:clamp(1.9rem,8.6vw,2.6rem)}
+ .ps:has(.ps-dock.on) .ps-copy{transform:translateY(-218px)}.ps:has(.ps-dock.on) .ps-copy h2{display:none}
+ .ps-dock{left:20px;right:20px;width:auto;bottom:20px}.ps-zoom{display:none}.ps-nums{gap:28px;margin-bottom:6px}.ps-n b{font-size:2.9rem}.ps-room i{display:none}.ps-room b{width:26px;height:26px;font-size:.85rem}.ps-layer{font-size:.9rem}.ps-layer::before{width:18px;margin-right:6px}
+}
+</style><body><section class="ps" id="projects" data-base="padsplit/">
+  <div class="ps-stick">
+    <picture class="ps-poster"><source media="(max-width:760px)" srcset="padsplit/poster-m.webp"><img src="padsplit/poster.webp" width="1600" height="900" alt="Ilustración de una casa negra de campo con base de piedra y porche de cedro" fetchpriority="low" loading="lazy"></picture>
+    <canvas class="ps-cv" tabindex="0" role="img" aria-label="Modelo 3D de la casa. Arrastra o usa las flechas para girarla."></canvas>
+    <div class="ps-labels" aria-hidden="true"></div>
+    <div class="ps-copy">
+      <h2>Una casa, rentada por cuarto.</h2>
+      <div class="ps-steps">
+        <p class="ps-step on">Convertimos una casa tradicional en una propiedad de co-living. Baja para abrirla.</p>
+        <p class="ps-step">Sale el techo, luego la estructura, el cielo raso y las paredes.</p>
+        <p class="ps-step">Antes: una casa tradicional, vista desde arriba.</p>
+        <p class="ps-step">Después: cuartos sencillos y dobles, lista para PadSplit o sober living.</p>
+      </div>
+    </div>
+    <div class="ps-dock" inert>
+      <div class="ps-nums"><div class="ps-n"><b>7</b><span>cuartos</span></div><div class="ps-n"><b>12</b><span>camas</span></div><div class="ps-n"><b>2.5</b><span>baños</span></div></div>
+      <div class="ps-ctl"><button type="button" data-c="0">Antes</button><input class="ps-range" type="range" min="0" max="100" value="0" aria-label="Mover entre antes y después"><button type="button" data-c="1">Después</button><span class="ps-zoom"><button type="button" class="ps-in" aria-label="Acercar">+</button><button type="button" class="ps-out" aria-label="Alejar">−</button></span></div>
+      <p class="ps-note"><span class="ps-hint">Arrastra la casa para girarla.</span> El número de cuartos, camas y baños es real; la casa y su distribución son una ilustración. <a href="https://www.instagram.com/reel/DXcDDpGoJ8D/">Ver el proyecto en Instagram</a></p>
+    </div>
+  </div>
+</section>
+<script type="module" src="padsplit/padsplit.js"></script></body></html>

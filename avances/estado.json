@@ -1,5 +1,5 @@
 {
- "hora": "2026-12-28T17:50:26+00:00",
+ "hora": "2026-12-28T17:58:58+00:00",
  "partes": [
   {
    "nombre": "La casa y su calle",
@@ -13,23 +13,26 @@
   },
   {
    "nombre": "Atlanta desde el aire",
-   "estado": "Imagen de prueba lista, falta el movimiento",
+   "estado": "Bajada en prueba, a baja calidad",
    "nota": "Edificios, calles y árboles a partir de datos públicos reales de la ciudad.",
-   "archivo": "img/atlanta-1798478629.webp",
+   "archivo": "video/atlanta-1.mp4",
    "alt": "Vista aérea de Atlanta al atardecer con los edificios del centro",
-   "w": 1600,
-   "h": 900,
-   "hora": "2026-12-28T17:23:49+00:00"
+   "w": 1280,
+   "h": 720,
+   "hora": "2026-12-28T17:51:12+00:00",
+   "poster": "img/atlanta-1798478629.webp"
   },
   {
    "nombre": "PadSplit",
-   "estado": "Casa y cuartos modelados, falta la parte interactiva",
+   "estado": "Ya se puede abrir y girar, falta pulir la luz",
    "nota": "Se podrá girar, abrir y recorrer: 7 habitaciones, 12 camas y 2,5 baños.",
    "archivo": "img/padsplit-1798479618.webp",
    "alt": "Casa sin techo vista desde arriba con sus habitaciones amobladas",
    "w": 1600,
    "h": 900,
-   "hora": "2026-12-28T17:40:18+00:00"
+   "hora": "2026-12-28T17:40:18+00:00",
+   "enlace": "padsplit-prueba/",
+   "boton": "Abrir el PadSplit y girarlo"
   },
   {
    "nombre": "La grúa",
@@ -40,7 +43,7 @@
    "w": 1600,
    "h": 960,
    "hora": "2026-12-28T17:44:07+00:00",
-   "hechos": 2,
+   "hechos": 16,
    "total": 599
   }
  ]
