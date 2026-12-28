@@ -1,5 +1,5 @@
 {
- "hora": "2026-12-28T17:58:58+00:00",
+ "hora": "2026-12-28T18:05:43+00:00",
  "partes": [
   {
    "nombre": "La casa y su calle",
@@ -24,8 +24,8 @@
   },
   {
    "nombre": "PadSplit",
-   "estado": "Ya se puede abrir y girar, falta pulir la luz",
-   "nota": "Se podrá girar, abrir y recorrer: 7 habitaciones, 12 camas y 2,5 baños.",
+   "estado": "Listo para probar: ábrelo y gíralo",
+   "nota": "Se abre al bajar y se gira con el dedo: 7 habitaciones, 12 camas y 2,5 baños.",
    "archivo": "img/padsplit-1798479618.webp",
    "alt": "Casa sin techo vista desde arriba con sus habitaciones amobladas",
    "w": 1600,
@@ -43,7 +43,7 @@
    "w": 1600,
    "h": 960,
    "hora": "2026-12-28T17:44:07+00:00",
-   "hechos": 16,
+   "hechos": 45,
    "total": 599
   }
  ]
