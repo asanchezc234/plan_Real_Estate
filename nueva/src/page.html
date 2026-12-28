@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+%SECURITY%
+<title>%TITLE% | IQ Home Renovations</title>
+%META%
+<meta name="theme-color" content="#e6e4df">
+<link rel="icon" href="%HOME%assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="%HOME%assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="%HOME%assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="%HOME%assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="%HOME%assets/favicon-180.png">
+%STYLE%
+</head>
+<body>
+<a class="skip" href="#main">{Skip to content|Ir al contenido}</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="%HOME%" aria-label="IQ Home Renovations"><img src="%HOME%assets/mark.webp" width="46" height="36" alt=""><span>IQ Home<br>Renovations</span></a>
+  <div class="top-r"><button class="lang" type="button" id="lang"><span class="en" lang="es">Español</span><span class="es" lang="en">English</span></button><a class="tel tap" href="tel:+16783737491">(678) 373-7491</a></div>
+</div></header>
+<main id="main">
+%CONTENT%</main>
+<script>
+const root=document.documentElement;let saved;try{saved=localStorage.getItem('lang')}catch{}
+const names={en:document.title,es:(document.title.startsWith('Privacy')?'Privacidad':'Página no encontrada')+document.title.slice(document.title.indexOf(' \u007c '))},set=l=>{root.lang=l;document.title=names[l]};
+if((new URLSearchParams(location.search).get('lang')||saved||navigator.language||'').startsWith('es'))set('es');
+document.getElementById('lang').addEventListener('click',()=>{set(root.lang==='en'?'es':'en');try{localStorage.setItem('lang',root.lang)}catch{}});
+</script>
+</body>
+</html>
