@@ -1,15 +1,28 @@
 {
- "hora": "2026-12-28T18:05:43+00:00",
+ "hora": "2026-12-28T18:26:44+00:00",
  "partes": [
   {
+   "nombre": "La página completa, en borrador",
+   "estado": "Borrador para recorrer de principio a fin",
+   "nota": "Mira el orden y los textos. Varias imágenes son de prueba y se cambian por las finales.",
+   "archivo": "img/pagina-1798482240.webp",
+   "alt": "Primera pantalla del borrador de la página",
+   "w": 1440,
+   "h": 810,
+   "hora": "2026-12-28T18:24:00+00:00",
+   "enlace": "../loca/",
+   "boton": "Abrir el borrador"
+  },
+  {
    "nombre": "La casa y su calle",
-   "estado": "Aprobada. Preparando los movimientos de cámara",
+   "estado": "Movimiento de cámara en prueba, a baja calidad",
    "nota": "La casa principal en una calle de Atlanta, con el centro real al fondo.",
-   "archivo": "img/casa-1798479845.webp",
+   "archivo": "video/casa-1.mp4",
    "alt": "Casa negra de dos pisos con base de piedra, porche de madera y techo de cobre, junto a una casa clara",
-   "w": 1600,
-   "h": 900,
-   "hora": "2026-12-28T17:44:05+00:00"
+   "w": 960,
+   "h": 540,
+   "hora": "2026-12-28T18:23:31+00:00",
+   "poster": "img/casa-1798479845.webp"
   },
   {
    "nombre": "Atlanta desde el aire",
@@ -43,8 +56,8 @@
    "w": 1600,
    "h": 960,
    "hora": "2026-12-28T17:44:07+00:00",
-   "hechos": 45,
-   "total": 599
+   "hechos": 130,
+   "total": 772
   }
  ]
 }
