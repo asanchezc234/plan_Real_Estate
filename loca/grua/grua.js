@@ -9,9 +9,14 @@ function frame(){
  const w=mix(w0,w1,z),h=w/a,cx=p?mix(3.2,4.9,z):mix(3.6,6.7,z),low=p?mix(-1.9,-1.5,z):mix(-1.7,-1.25,z),s=W/(w*32);
  let x=px(cx)-w*16,y=pz(low)-h*32;x=Math.max(p?384:0,Math.min((p?896:1280)-w*32,x));y=Math.max(0,Math.min(768-h*32,y));world.style.transform=`scale(${s}) translate(${-x}px,${-y}px)`;
 }
-function closer(){zoomAt||=performance.now();const t=(performance.now()-zoomAt)/3200;zoom=calm?1:Math.min(1,t);frame();if(zoom<1)requestAnimationFrame(closer)}
+let slow=3200,moving=0;
+function closer(){cancelAnimationFrame(moving);zoomAt||=performance.now();const t=(performance.now()-zoomAt)/slow;zoom=calm?1:Math.min(1,t);frame();if(zoom<1)moving=requestAnimationFrame(closer);else box.dispatchEvent(new Event('settled'))}
 const light=n=>{if(n<=lit)return;lit=n;rooms.forEach(r=>r.classList.toggle('lit',+r.dataset.floor<lit));play()};
-function finish(){state='done';[go,hang,end].forEach(v=>v.pause());drop.classList.remove('on');skip.hidden=true;box.classList.add('done');light(2);closer()}
+function finish(){state='done';[go,hang,end].forEach(v=>v.pause());drop.classList.remove('on');skip.hidden=true;box.classList.add('done');light(2);rest();closer()}
+// Finished before the film was: whatever was still in the air goes, and the crane waits where the film would have left it.
+function rest(){if(end.classList.contains('on'))return;[go,hang].forEach(v=>v.classList.remove('on'));if(held)return;end.preload='auto';load(end);end.addEventListener('seeked',()=>{if(end.currentTime>end.duration-.5)showFilm(end)},{once:true});const last=()=>{end.currentTime=Math.max(0,end.duration-.05)};end.readyState?last():end.addEventListener('loadedmetadata',last,{once:true})}
+// The person goes on before the crane is done: the house is finished at once and the window reaches its place, so the next shot begins on this same picture.
+function leave(){if(state==='done'&&zoom>=1)return;box.classList.add('leaving');zoomAt=performance.now()-zoom*550;slow=550;state==='done'?closer():finish()}
 const load=v=>{if(!v.src){v.src=at(v.dataset[small.matches?'m':'w']);v.load()}};
 const showFilm=v=>{v.classList.add('on');[go,hang,end].forEach(o=>o!==v&&o.classList.remove('on'))};
 function start(){
@@ -45,6 +50,7 @@ tour.addEventListener('keydown',e=>{const n={ArrowRight:1,ArrowLeft:-1}[e.key];i
 tour.addEventListener('close',()=>{layers.forEach(v=>{v.pause();v.classList.remove('on')});stops[stop]?.focus({preventScroll:true});play()});
 new ResizeObserver(frame).observe(view);frame();
 if(calm)finish();
-new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();if(!held)load(go);$$('img[data-src]').forEach(i=>{i.src=at(i.dataset.src)})}},{rootMargin:'900px 0px'}).observe(view);
+box.addEventListener('leave',leave);if('leave' in box.dataset)leave();
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();if(!held)load(go);$$('img[data-src]').forEach(i=>{i.src=at(held&&i.dataset.still||i.dataset.src)})}},{rootMargin:'900px 0px'}).observe(view);
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();start()}},{threshold:.55}).observe(view);
 new IntersectionObserver(([e])=>{near=e.isIntersecting;play();if(state==='go')near&&!held?go.play().catch(()=>{}):go.pause()},{rootMargin:'10% 0px'}).observe(view);

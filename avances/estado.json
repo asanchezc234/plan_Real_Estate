@@ -1,10 +1,10 @@
 {
- "hora": "2026-12-29T03:42:57+00:00",
+ "hora": "2026-12-29T06:01:02+00:00",
  "partes": [
   {
    "nombre": "El recorrido completo, sin cortes",
    "estado": "Película de prueba, a baja calidad",
-   "nota": "Una sola cámara pasa de Atlanta a la casa, el PadSplit, las casas vecinas, la grúa y la puerta. Faltan sus imágenes finales.",
+   "nota": "Una sola cámara pasa de Atlanta a la casa, el PadSplit, las casas vecinas, la grúa y la puerta. Fue la prueba; la página ya lleva las imágenes finales.",
    "archivo": "video/recorrido-2.mp4",
    "alt": "La casa negra al atardecer con las ventanas encendidas",
    "w": 1280,
@@ -14,13 +14,13 @@
   },
   {
    "nombre": "La página completa, en borrador",
-   "estado": "Primera versión unida",
-   "nota": "Une en un solo recorrido las escenas que ya están listas. Se actualiza a medida que terminan las imágenes finales.",
-   "archivo": "img/pagina-1798511518.webp",
-   "alt": "La página con la casa negra y la pregunta What are you doing with the house",
+   "estado": "Completa, en revisión",
+   "nota": "Todas las escenas y sus uniones, con las imágenes finales, en computador y celular.",
+   "archivo": "img/pagina-1798524061.webp",
+   "alt": "La página con una casa vecina blanca y las fotos reales en sus ventanas",
    "w": 1600,
    "h": 900,
-   "hora": "2026-12-29T03:42:57+00:00",
+   "hora": "2026-12-29T06:01:02+00:00",
    "enlace": "../loca/",
    "boton": "Abrir el borrador"
   },
@@ -60,14 +60,15 @@
   },
   {
    "nombre": "Las cinco casas vecinas",
-   "estado": "Haciendo las imágenes finales",
+   "estado": "Terminada para computador",
    "nota": "Cada una tiene su fachada. Las casas son ilustración y las fotos de las ventanas son de los proyectos.",
-   "archivo": "img/vecinas-1798508170.webp",
+   "archivo": "video/vecinas-1.mp4",
    "alt": "Casa de ladrillo y techo gris con fotos reales de interiores en las ventanas",
-   "w": 1600,
-   "h": 900,
-   "hora": "2026-12-29T01:36:10+00:00",
-   "hechos": 337,
+   "w": 1280,
+   "h": 720,
+   "hora": "2026-12-29T03:52:36+00:00",
+   "poster": "img/vecinas-1798516356.webp",
+   "hechos": 349,
    "total": 349
   },
   {
@@ -84,14 +85,15 @@
   },
   {
    "nombre": "La grúa",
-   "estado": "Haciendo las imágenes finales",
+   "estado": "Terminada para computador",
    "nota": "La grúa sube la casa piso por piso, y cada ventana muestra un video real.",
-   "archivo": "img/grua-1798479847.webp",
-   "alt": "Grúa color cobre bajando un piso sobre una casa negra en construcción",
-   "w": 1600,
-   "h": 960,
-   "hora": "2026-12-28T17:44:07+00:00",
-   "hechos": 561,
+   "archivo": "video/grua-1.mp4",
+   "alt": "Grúa color cobre junto a una casa negra de dos pisos ya armada",
+   "w": 1280,
+   "h": 720,
+   "hora": "2026-12-29T05:43:29+00:00",
+   "poster": "img/grua-1798523009.webp",
+   "hechos": 772,
    "total": 772
   }
  ]
