@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cU8ZHNcyT41JjLaAkMjB3h5xQ+h2SeN9j3YhwATJJrI=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Fuo+aZQqmRZPJrzbuxk3pHGaewFcCa1rgK0PcDh0C2o=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Home Renovations in Atlanta, GA | IQ Home Renovations</title>
 <meta name="description" content="Home renovations in Atlanta, GA for property flips, Airbnb rentals and PadSplit co-living conversions. Call IQ Home Renovations at (678) 373-7491.">
@@ -358,6 +358,11 @@ html:not(.live) .pass{display:none}
 @media(max-width:899px),(max-height:639px){.live .door .wall{padding-top:150px;background:linear-gradient(rgb(201 196 189/0),#c9c4bd 140px)}}
 .crane.leaving .world>.sharp{transition-duration:.35s} .crane .world>.last{opacity:0;transition:opacity .35s} .crane .world>.last.on{opacity:1}
 
+html:not(.live) .sky .film{display:none}html:not(.live) .sky .poster{inset:auto 0 0;height:46%}html:not(.live) .sky .poster img{height:100%;object-position:50% 0}html:not(.live) .wh .tx h2{color:var(--stone,#e6e4df)}html:not(.live) .wh .tx{grid-column:1/-1;max-width:640px;margin:0}html:not(.live) .walk .safe{order:1}html:not(.live) .walk .wins{order:2}@media(min-width:900px) and (min-aspect-ratio:1/1){.crane .words h2,.crane.done .words h2{max-width:26vw;font-size:clamp(1.6rem,2.55vw,2.9rem)}.crane .words p{max-width:25vw}}
+@media(min-width:1101px){.dock .pc-btns{grid-template-columns:repeat(2,minmax(184px,1fr))}}
+@media(min-width:900px) and (max-width:1100px) and (min-height:640px){.live .door .final-copy>p{max-width:24ch}}
+@media(min-width:761px) and (max-width:1100px){.live .walk .pin::before{content:"";position:absolute;z-index:1;pointer-events:none;inset:38% 0 0;background:linear-gradient(90deg,rgb(10 13 14/.8),rgb(10 13 14/.5) 45%,transparent 78%);-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%);opacity:var(--dusk,1)}}
+@media(max-height:419px){.videos,.videos .pin{height:auto!important;min-height:0}.pin .crane{height:auto;background:#0e1214}.pin .crane .view{flex:none;height:66vw}.pin .crane .words{color:#fff}.crane .words h2,.crane.done .words h2,.crane .words p{max-width:none;color:#fff}.crane .words::before,.crane.done .words::before{display:none}}
 </style>
 </head>
 <body>
@@ -633,12 +638,13 @@ menu.addEventListener('click',e=>{e.stopPropagation();openMenu(!top_.classList.c
 /* Keyboard: focus brings its shot, its answer or its house into view */
 const toHouse=i=>{const s=street;if(!live)return houses[i].scrollIntoView({inline:'center',block:'nearest'});jump(walk?walkTo(i):s.a+s.stops[i]/1.15,1)};
 document.addEventListener('focusin',e=>{if(!live||!e.target.matches(':focus-visible'))return;const h=e.target.closest('.hs'),wh=e.target.closest('.wh'),s=all.find(s=>s.e.contains(e.target));if(wh){const i=houses.indexOf(wh);if(street.at!==i||street.e.classList.contains('off'))scrollTo({top:walkTo(i),behavior:'instant'})}else if(h){const i=houses.indexOf(h),r=e.target.getBoundingClientRect();$('.pin',work).scrollLeft=0;if(r.left<0||r.right>W||street.e.classList.contains('off')){const x=street.x+(r.left+r.width/2-W/2);scrollTo({top:street.a+cl(x,0,street.travel)/1.15,behavior:'instant'})}}
+ else if(s?.e.id==='projects'&&$('.ps-dock').inert)scrollTo({top:s.a+(s.b-s.a)*.5,behavior:'instant'});
  else if(s&&s.e!==e.target&&(s.e.classList.contains('off')||s.t<.9)&&s.e.id!=='sky')scrollTo({top:spot(s.e),behavior:'instant'});else if(s?.e.id==='sky'&&scrollY>V)scrollTo({top:0,behavior:'instant'})});
 picks.forEach((b,i)=>b.addEventListener('click',()=>{setUse(i);const s=S.services;if(live)jump(Math.max(spot(s.e),s.a+(s.b-s.a)*(+ans[i].dataset.at+.02)),1)}));
 tabs.forEach((b,i)=>b.addEventListener('click',()=>toHouse(i)));$$('.ar').forEach(b=>b.addEventListener('click',()=>toHouse(cl((street.at||0)+ +b.dataset.step,0,houses.length-1))));
 if(live){new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();$$('.hs img').forEach((im,i)=>setTimeout(()=>{im.loading='eager'},i*60))}},{rootMargin:'160% 0px'}).observe(work)}
 /* Photos */
-const big=$('#big');let set=[],at=0,from=null;
+if(!live&&walk)says.forEach((t,i)=>houses[i]?.prepend(t));const big=$('#big');let set=[],at=0,from=null;
 const turn=n=>{at=(n+set.length)%set.length;const im=$('img',set[at]),t=$$('.cp span',set[at]).find(x=>x.lang===root.lang).textContent,v=$('img',big);v.src=im.dataset.full;[v.width,v.height]=im.dataset.size.split(' ');v.alt=t;$('p',big).textContent=t+' ('+(at+1)+'/'+set.length+')'};
 const group=h=>{const a=$$('[data-pic]',h);set=[...a.filter(x=>'pair'in x.dataset),...a.filter(x=>!('pair'in x.dataset))]}; // the during and after of one room come first
 $$('.pairs').forEach(b=>b.addEventListener('click',()=>{group($('.pics[data-k="'+b.closest('.tx').dataset.k+'"]'));turn(0);from=b;big.showModal()}));
