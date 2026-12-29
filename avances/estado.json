@@ -1,41 +1,73 @@
 {
- "hora": "2026-12-28T19:38:01+00:00",
+ "hora": "2026-12-29T00:07:48+00:00",
  "partes": [
   {
+   "nombre": "El recorrido completo, sin cortes",
+   "estado": "Película de prueba, a baja calidad",
+   "nota": "Una sola cámara pasa de Atlanta a la casa, el PadSplit, las casas vecinas, la grúa y la puerta. Faltan sus imágenes finales.",
+   "archivo": "video/recorrido-2.mp4",
+   "alt": "La casa negra al atardecer con las ventanas encendidas",
+   "w": 1280,
+   "h": 720,
+   "hora": "2026-12-29T00:07:20+00:00",
+   "poster": "img/recorrido-1798502840.webp"
+  },
+  {
    "nombre": "La página completa, en borrador",
-   "estado": "Segundo borrador: una sola calle de principio a fin",
-   "nota": "Las preguntas están dentro de la casa negra y el recorrido termina entrando por su puerta. Faltan los empalmes de cámara y las casas vecinas en 3D.",
-   "archivo": "img/pagina-1798486680.webp",
+   "estado": "Tercer borrador",
+   "nota": "Con las casas vecinas en 3D y las preguntas dentro de la casa negra. Las uniones del video todavía no están aquí.",
+   "archivo": "img/pagina-1798488535.webp",
    "alt": "Primera pantalla del borrador de la página",
    "w": 1440,
    "h": 810,
-   "hora": "2026-12-28T19:38:00+00:00",
+   "hora": "2026-12-29T00:07:48+00:00",
    "enlace": "../loca/",
    "boton": "Abrir el borrador"
   },
   {
-   "nombre": "La casa y su calle",
+   "nombre": "La casa negra",
    "estado": "Haciendo las imágenes finales",
-   "nota": "La cámara baja hasta la calle y gira por la casa. El video es la prueba en baja calidad.",
-   "archivo": "video/casa-1.mp4",
-   "alt": "Casa negra de dos pisos con base de piedra, porche de madera y techo de cobre, junto a una casa clara",
-   "w": 960,
-   "h": 540,
-   "hora": "2026-12-28T18:23:31+00:00",
-   "poster": "img/casa-1798485014.webp",
-   "hechos": 30,
+   "nota": "La casa sale de la bruma y la cámara baja hasta la calle.",
+   "archivo": "img/casa-1798502376.webp",
+   "alt": "Casa negra de dos pisos con base de piedra, porche de madera y techo de cobre al atardecer",
+   "w": 1600,
+   "h": 900,
+   "hora": "2026-12-28T23:59:36+00:00",
+   "hechos": 95,
    "total": 217
   },
   {
+   "nombre": "La calle",
+   "estado": "Terminada",
+   "nota": "Todas las casas tienen camino y escalones, el césped llega al bosque y las torres salen de datos reales de Atlanta.",
+   "archivo": "img/calle-1798499827.webp",
+   "alt": "Calle con tres casas, la negra en el centro, y las torres de Atlanta al fondo",
+   "w": 1600,
+   "h": 900,
+   "hora": "2026-12-28T23:17:07+00:00"
+  },
+  {
    "nombre": "Atlanta desde el aire",
-   "estado": "Bajada en prueba, a baja calidad",
-   "nota": "Edificios, calles y árboles a partir de datos públicos reales de la ciudad.",
-   "archivo": "video/atlanta-1.mp4",
+   "estado": "Terminada para computador",
+   "nota": "Edificios, calles y árboles a partir de datos públicos de la ciudad. Las fachadas y las nubes son nuestras.",
+   "archivo": "video/atlanta-2.mp4",
    "alt": "Vista aérea de Atlanta al atardecer con los edificios del centro",
-   "w": 1280,
-   "h": 720,
-   "hora": "2026-12-28T17:51:12+00:00",
+   "w": 1600,
+   "h": 900,
+   "hora": "2026-12-28T17:23:49+00:00",
    "poster": "img/atlanta-1798478629.webp"
+  },
+  {
+   "nombre": "Las cinco casas vecinas",
+   "estado": "Haciendo las imágenes finales",
+   "nota": "Cada una tiene su fachada. Las casas son ilustración y las fotos de las ventanas son de los proyectos.",
+   "archivo": "img/vecinas-1798492729.webp",
+   "alt": "Casa de ladrillo y techo gris con fotos reales de interiores en las ventanas",
+   "w": 1600,
+   "h": 900,
+   "hora": "2026-12-28T21:18:49+00:00",
+   "hechos": 133,
+   "total": 349
   },
   {
    "nombre": "PadSplit",
@@ -58,7 +90,7 @@
    "w": 1600,
    "h": 960,
    "hora": "2026-12-28T17:44:07+00:00",
-   "hechos": 168,
+   "hechos": 507,
    "total": 772
   }
  ]
