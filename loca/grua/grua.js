@@ -6,7 +6,7 @@ let zoom=0,zoomAt=0,state='wait',lit=0,near=false,held=calm||!!navigator.connect
 // The window over the picture: wide for the crane, closer for the finished house.
 function frame(){
  const W=view.clientWidth,H=view.clientHeight,a=W/H,p=small.matches,z=ease(zoom),w0=p?Math.min(15.8,23.6*a):Math.min(39.6,Math.max(33.5,17.6*a)),w1=p?Math.min(w0,Math.max(10.9,12.2*a)):Math.min(w0,Math.max(23.6,12.5*a));
- const w=mix(w0,w1,z),h=w/a,cx=p?mix(3.2,4.9,z):mix(3.6,6.7,z),low=p?mix(-1.9,-1.5,z):mix(-1.7,-1.25,z),s=W/(w*32);
+ const w=mix(w0,w1,z),h=w/a,cx=p?mix(3.2,4.9,z):mix(3.6,5.7,z),low=p?mix(-1.9,-1.5,z):mix(-1.7,-1.25,z),s=W/(w*32);
  let x=px(cx)-w*16,y=pz(low)-h*32;x=Math.max(p?384:0,Math.min((p?896:1280)-w*32,x));y=Math.max(0,Math.min(768-h*32,y));world.style.transform=`scale(${s}) translate(${-x}px,${-y}px)`;
 }
 let slow=3200,moving=0;
