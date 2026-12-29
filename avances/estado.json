@@ -1,5 +1,5 @@
 {
- "hora": "2026-12-29T00:07:48+00:00",
+ "hora": "2026-12-29T03:42:57+00:00",
  "partes": [
   {
    "nombre": "El recorrido completo, sin cortes",
@@ -14,26 +14,27 @@
   },
   {
    "nombre": "La página completa, en borrador",
-   "estado": "Tercer borrador",
-   "nota": "Con las casas vecinas en 3D y las preguntas dentro de la casa negra. Las uniones del video todavía no están aquí.",
-   "archivo": "img/pagina-1798488535.webp",
-   "alt": "Primera pantalla del borrador de la página",
-   "w": 1440,
-   "h": 810,
-   "hora": "2026-12-29T00:07:48+00:00",
+   "estado": "Primera versión unida",
+   "nota": "Une en un solo recorrido las escenas que ya están listas. Se actualiza a medida que terminan las imágenes finales.",
+   "archivo": "img/pagina-1798511518.webp",
+   "alt": "La página con la casa negra y la pregunta What are you doing with the house",
+   "w": 1600,
+   "h": 900,
+   "hora": "2026-12-29T03:42:57+00:00",
    "enlace": "../loca/",
    "boton": "Abrir el borrador"
   },
   {
    "nombre": "La casa negra",
-   "estado": "Haciendo las imágenes finales",
-   "nota": "La casa sale de la bruma y la cámara baja hasta la calle.",
-   "archivo": "img/casa-1798502376.webp",
+   "estado": "Terminada para computador",
+   "nota": "La casa sale de la bruma, la cámara baja hasta la calle y recorre la fachada.",
+   "archivo": "video/casa-2.mp4",
    "alt": "Casa negra de dos pisos con base de piedra, porche de madera y techo de cobre al atardecer",
-   "w": 1600,
-   "h": 900,
+   "w": 1280,
+   "h": 720,
    "hora": "2026-12-28T23:59:36+00:00",
-   "hechos": 95,
+   "poster": "img/casa-1798502376.webp",
+   "hechos": 217,
    "total": 217
   },
   {
@@ -61,12 +62,12 @@
    "nombre": "Las cinco casas vecinas",
    "estado": "Haciendo las imágenes finales",
    "nota": "Cada una tiene su fachada. Las casas son ilustración y las fotos de las ventanas son de los proyectos.",
-   "archivo": "img/vecinas-1798492729.webp",
+   "archivo": "img/vecinas-1798508170.webp",
    "alt": "Casa de ladrillo y techo gris con fotos reales de interiores en las ventanas",
    "w": 1600,
    "h": 900,
-   "hora": "2026-12-28T21:18:49+00:00",
-   "hechos": 133,
+   "hora": "2026-12-29T01:36:10+00:00",
+   "hechos": 337,
    "total": 349
   },
   {
@@ -90,7 +91,7 @@
    "w": 1600,
    "h": 960,
    "hora": "2026-12-28T17:44:07+00:00",
-   "hechos": 507,
+   "hechos": 561,
    "total": 772
   }
  ]
